@@ -87,7 +87,6 @@ export const EVENT_PAGE_COPY = {
     titleHighlight: 'events',
     subtitle: 'Manage the events you organize.',
     createButtonLabel: '+ Create event',
-    createFirstButtonLabel: '+ Create your first event',
     countSingular: 'event',
     countPlural: 'events',
     tableHeaders: {
@@ -100,12 +99,11 @@ export const EVENT_PAGE_COPY = {
     boothsOfConnector: 'of',
     viewButtonLabel: 'View',
     editButtonLabel: 'Edit',
-    emptyTitle: "You haven't created any events yet",
+    emptyTitle: 'No events found',
     emptyDescription:
-      'Create your first bazaar event to publish booth slots and start receiving applications from MSMEs.',
-    emptyFilteredTitle: 'No events in this category',
+      'Create your first bazaar event to publish booth slots and receive MSME applications.',
     emptyFilteredDescription:
-      'There are no events matching the selected filter tab right now.',
+      'No events match the selected filter tab right now.',
   },
   browseEvents: {
     titleLeading: 'Browse',
