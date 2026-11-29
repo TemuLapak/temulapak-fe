@@ -11,4 +11,5 @@ export const APP_ROUTES = {
   REFUND_MOU: '/legal/refund-mou',
   PRIVACY: '/legal/privacy',
   CONTACT: '/contact',
+  MY_REGISTRATIONS: '/my-registrations'
 } as const;
