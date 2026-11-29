@@ -114,7 +114,7 @@ export const EVENT_PAGE_COPY = {
     subtitle: 'Discover curated bazaar opportunities and reserve your booth.',
     searchPlaceholder: 'Search by event name, city, or venue...',
     allThemesLabel: 'All themes',
-    recommendationsButtonLabel: 'Recommendations Event',
+    recommendationsButtonLabel: 'Event Recommendations',
     recommendationsLoadingLabel: 'Finding recommendations...',
     showAllEventsButtonLabel: 'Show all events',
     recommendationsIntro: 'Top event picks based on your business profile.',
