@@ -7,9 +7,11 @@ import { WorkspaceNavIcon } from '@/components/ui/WorkspaceIcons';
 import { BRAND_INFO } from '@/constants/navigation';
 import { APP_ROUTES } from '@/constants/routes';
 import {
-  WORKSPACE_SIDEBAR_SECTIONS,
+  WORKSPACE_SIDEBAR_BY_ROLE,
   WORKSPACE_UI_COPY,
 } from '@/constants/workspace';
+import { useAuth } from '@/context/AuthContext';
+import { UserRole } from '@/types/dashboard';
 import { WorkspaceNavItem } from '@/types/workspace';
 
 interface WorkspaceSidebarProps {
@@ -29,6 +31,10 @@ export function WorkspaceSidebar({
   onCloseMobile,
 }: WorkspaceSidebarProps) {
   const pathname = usePathname();
+  const { user } = useAuth();
+  const activeRole: UserRole = (user?.role as UserRole) || 'msme';
+  const sections =
+    WORKSPACE_SIDEBAR_BY_ROLE[activeRole] ?? WORKSPACE_SIDEBAR_BY_ROLE.msme;
 
   const sidebarContent = (
     <div className="flex flex-col h-full bg-white">
@@ -52,7 +58,7 @@ export function WorkspaceSidebar({
         aria-label={WORKSPACE_UI_COPY.sidebarAriaLabel}
         className="flex-1 px-3 py-5 flex flex-col gap-6 overflow-y-auto"
       >
-        {WORKSPACE_SIDEBAR_SECTIONS.map((section) => (
+        {sections.map((section) => (
           <div key={section.id} className="flex flex-col gap-1.5">
             {section.title && (
               <p className="px-3 mb-1 text-[12px] font-bold text-[#6B7280] tracking-wide m-0">
