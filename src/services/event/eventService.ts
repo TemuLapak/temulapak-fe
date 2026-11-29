@@ -6,6 +6,8 @@ import {
 import {
   EventFormValues,
   EventItem,
+  EventRecommendation,
+  RecommendationResponse,
   EventTheme,
   MsmeEventRegistration,
   MsmeProfileSummary,
@@ -123,6 +125,27 @@ export async function fetchAllEvents(filters?: {
     false
   );
   return Array.isArray(data) ? data : [];
+}
+
+export async function fetchEventRecommendations(): Promise<
+  EventRecommendation[]
+> {
+  const data = await requestEventApi<RecommendationResponse | []>(
+    EVENT_API_ENDPOINTS.RECOMMENDATIONS,
+    { method: 'GET', cache: 'no-store' },
+    true
+  );
+
+  if (Array.isArray(data)) {
+    return [];
+  }
+
+  const recommendations = data.results?.[0]?.recommendations;
+  if (!Array.isArray(recommendations)) {
+    throw new Error('Server returned an invalid recommendations response.');
+  }
+
+  return recommendations;
 }
 
 export async function fetchMyEvents(): Promise<EventItem[]> {

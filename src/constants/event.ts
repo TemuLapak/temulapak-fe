@@ -4,6 +4,7 @@ export const EVENT_API_ENDPOINTS = {
   LIST: '/events',
   MINE: '/events/mine',
   UPLOAD_BANNER: '/events/upload-banner',
+  RECOMMENDATIONS: '/recommendations',
   BY_ID: (id: string) => `/events/${encodeURIComponent(id)}`,
   MSME_BY_PROFILE: (profileId: string) =>
     `/msmes/by-profile/${encodeURIComponent(profileId)}`,
@@ -113,6 +114,15 @@ export const EVENT_PAGE_COPY = {
     subtitle: 'Discover curated bazaar opportunities and reserve your booth.',
     searchPlaceholder: 'Search by event name, city, or venue...',
     allThemesLabel: 'All themes',
+    recommendationsButtonLabel: 'Event Recommendations',
+    recommendationsLoadingLabel: 'Finding recommendations...',
+    showAllEventsButtonLabel: 'Show all events',
+    recommendationsIntro: 'Top event picks based on your business profile.',
+    recommendationRankPrefix: 'Recommended #',
+    recommendationsEmptyTitle: 'No recommendations available yet',
+    recommendationsEmptyDescription:
+      'There are no events to recommend right now. Please check back later.',
+    recommendationsErrorTitle: 'Unable to load recommendations',
     viewDetailsLabel: 'View details',
     emptyTitle: 'No upcoming events available',
     emptyDescription:

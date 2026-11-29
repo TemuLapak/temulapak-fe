@@ -61,6 +61,26 @@ export interface EventItem {
   organizer?: EventOrganizer | null;
 }
 
+export interface EventRecommendation {
+  ranking: number;
+  event_id: string | number;
+  nama_event: string;
+  kategori_event: string;
+  similarity_score: number;
+}
+
+export interface RecommendationResponse {
+  top_n: number;
+  total_umkm: number;
+  total_events: number;
+  results: {
+    umkm_id: string | number;
+    nama_umkm: string;
+    kategori_umkm: string;
+    recommendations: EventRecommendation[];
+  }[];
+}
+
 export interface EventFormValues {
   event_name: string;
   theme: EventTheme | '';
