@@ -91,7 +91,7 @@ export function RegisterForm() {
 
       try {
         await login({ email: email.trim(), password });
-        router.push(APP_ROUTES.HOME);
+        router.push(APP_ROUTES.PROFILE);
         router.refresh();
       } catch {
         router.push(APP_ROUTES.LOGIN);
