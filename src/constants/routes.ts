@@ -1,0 +1,41 @@
+export const APP_ROUTES = {
+  HOME: '/',
+  EVENTS: '/explore-event',
+  HOST_EVENT: '/host-event',
+  TRUST_SECTION: '/#aman',
+  EO_SECTION: '/#eo',
+  EVENT_SECTION: '/#event',
+  LOGIN: '/login',
+  REGISTER: '/register',
+  FORGOT_PASSWORD: '/forgot-password',
+  RESET_PASSWORD: '/reset-password',
+  AUTH_CALLBACK: '/callback',
+  REFUND_MOU: '/legal/refund-mou',
+  PRIVACY: '/legal/privacy',
+  CONTACT: '/contact',
+  DASHBOARD: '/dashboard',
+  MY_REGISTRATIONS: '/my-registrations',
+  PAYMENTS: '/payments',
+  VERIFICATION: '/verification',
+  BUSINESS_PROFILE: '/business-profile',
+  PROFILE: '/profile',
+  PROFILE_EDIT: '/profile/edit',
+  MSME_EXPLORE_EVENT: '/explore-event',
+  EVENT_WORKSPACE: '/events',
+  EVENT_CREATE: '/events/create',
+  EVENT_DETAIL: (id: string) => `/events/${encodeURIComponent(id)}`,
+  EVENT_EDIT: (id: string) => `/events/${encodeURIComponent(id)}/edit`,
+  APPLICANTS: '/applicant'
+} as const;
+
+export const WORKSPACE_ROUTE_PREFIXES: readonly string[] = [
+  APP_ROUTES.DASHBOARD,
+  APP_ROUTES.MY_REGISTRATIONS,
+  APP_ROUTES.PAYMENTS,
+  APP_ROUTES.VERIFICATION,
+  APP_ROUTES.BUSINESS_PROFILE,
+  APP_ROUTES.PROFILE,
+  APP_ROUTES.MSME_EXPLORE_EVENT,
+  APP_ROUTES.EVENT_WORKSPACE,
+  APP_ROUTES.APPLICANTS
+];
