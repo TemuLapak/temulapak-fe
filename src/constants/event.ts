@@ -12,6 +12,11 @@ export const EVENT_API_ENDPOINTS = {
   REGISTRATIONS: '/registrations',
 } as const;
 
+export const EVENT_AUTH_STORAGE_KEYS = {
+  ACCESS_TOKEN: 'access_token',
+  USER: 'user',
+} as const;
+
 export const EVENT_STORAGE_CONFIG = {
   BUCKET_NAME: 'event-image',
   MAX_FILE_SIZE_BYTES: 5 * 1024 * 1024,
