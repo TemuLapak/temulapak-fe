@@ -9,6 +9,8 @@ export interface BazaarEvent {
   boothPriceFormatted: string;
   bannerUrl?: string | null;
   description?: string | null;
+  cardAccentHex?: string;
+  rotationDeg?: number;
 }
 
 export type EventTheme =

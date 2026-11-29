@@ -75,7 +75,7 @@ export function MsmeDashboardView({
 
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <Link
-              href={DASHBOARD_ROUTES.EVENTS}
+              href={DASHBOARD_ROUTES.EXPLORE_EVENTS}
               className="inline-flex items-center justify-center min-h-[40px] px-5 rounded-full bg-[#F97316] text-[#1F2937] text-[13px] font-extrabold border-2 border-[#1F2937] hover:bg-[#FB923C] no-underline transition-colors"
             >
               {DASHBOARD_COPY.msme.browseEventsButton}

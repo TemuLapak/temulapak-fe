@@ -24,6 +24,7 @@ export const DASHBOARD_API_ENDPOINTS = {
 
 export const DASHBOARD_ROUTES = {
   EVENTS: '/events',
+  EXPLORE_EVENTS: '/explore-event',
   CREATE_EVENT: '/events/create',
   MY_REGISTRATIONS: '/my-registrations',
   PAYMENTS: '/payments',
