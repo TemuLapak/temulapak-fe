@@ -142,9 +142,85 @@ export async function fetchEventById(id: string): Promise<EventItem> {
   );
 }
 
+function fileToBase64(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const result = typeof reader.result === 'string' ? reader.result : '';
+      const base64 = result.includes(',') ? result.split(',')[1] : result;
+      if (!base64) {
+        reject(new Error('Failed to read image file.'));
+        return;
+      }
+      resolve(base64);
+    };
+    reader.onerror = () => reject(new Error('Failed to read image file.'));
+    reader.readAsDataURL(file);
+  });
+}
+
+interface CompressedBannerPayload {
+  fileName: string;
+  mimeType: string;
+  base64: string;
+}
+
+function compressBannerToBase64(file: File): Promise<CompressedBannerPayload> {
+  return new Promise((resolve, reject) => {
+    const objectUrl = URL.createObjectURL(file);
+    const img = new Image();
+
+    img.onload = () => {
+      URL.revokeObjectURL(objectUrl);
+
+      const maxWidth = 1400;
+      const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+      const targetWidth = Math.round(img.width * scale);
+      const targetHeight = Math.round(img.height * scale);
+
+      const canvas = document.createElement('canvas');
+      canvas.width = targetWidth;
+      canvas.height = targetHeight;
+
+      const ctx = canvas.getContext('2d');
+      if (!ctx) {
+        reject(new Error('Unable to process banner image.'));
+        return;
+      }
+
+      ctx.drawImage(img, 0, 0, targetWidth, targetHeight);
+
+      const outputMime =
+        file.type === 'image/webp' ? 'image/webp' : 'image/jpeg';
+      const dataUrl = canvas.toDataURL(outputMime, 0.82);
+      const base64 = dataUrl.includes(',') ? dataUrl.split(',')[1] : dataUrl;
+
+      if (!base64) {
+        reject(new Error('Failed to encode banner image.'));
+        return;
+      }
+
+      const normalizedName = file.name.replace(/\.[^.]+$/, '') || 'banner';
+      const extension = outputMime === 'image/webp' ? 'webp' : 'jpg';
+
+      resolve({
+        fileName: `${normalizedName}.${extension}`,
+        mimeType: outputMime,
+        base64,
+      });
+    };
+
+    img.onerror = () => {
+      URL.revokeObjectURL(objectUrl);
+      reject(new Error('Failed to load selected banner image.'));
+    };
+
+    img.src = objectUrl;
+  });
+}
+
 export async function uploadEventBannerFile(file: File): Promise<string> {
-  const formData = new FormData();
-  formData.append('banner', file);
+  const compressed = await compressBannerToBase64(file);
 
   const result = await requestEventApi<{
     banner_url?: string;
@@ -153,7 +229,11 @@ export async function uploadEventBannerFile(file: File): Promise<string> {
     EVENT_API_ENDPOINTS.UPLOAD_BANNER,
     {
       method: 'POST',
-      body: formData,
+      body: JSON.stringify({
+        file_name: compressed.fileName,
+        mime_type: compressed.mimeType,
+        file_base64: compressed.base64,
+      }),
     },
     true
   );
