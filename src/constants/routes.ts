@@ -8,8 +8,24 @@ export const APP_ROUTES = {
   LOGIN: '/login',
   REGISTER: '/register',
   FORGOT_PASSWORD: '/forgot-password',
+  AUTH_CALLBACK: '/callback',
   REFUND_MOU: '/legal/refund-mou',
   PRIVACY: '/legal/privacy',
   CONTACT: '/contact',
-  MY_REGISTRATIONS: '/my-registrations'
+  DASHBOARD: '/dashboard',
+  MY_REGISTRATIONS: '/my-registrations',
+  PAYMENTS: '/payments',
+  VERIFICATION: '/verification',
+  BUSINESS_PROFILE: '/business-profile',
+  PROFILE: '/profile',
+  PROFILE_EDIT: '/profile/edit',
 } as const;
+
+export const WORKSPACE_ROUTE_PREFIXES: readonly string[] = [
+  APP_ROUTES.DASHBOARD,
+  APP_ROUTES.MY_REGISTRATIONS,
+  APP_ROUTES.PAYMENTS,
+  APP_ROUTES.VERIFICATION,
+  APP_ROUTES.BUSINESS_PROFILE,
+  APP_ROUTES.PROFILE,
+];

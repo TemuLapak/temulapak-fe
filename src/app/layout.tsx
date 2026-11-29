@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Plus_Jakarta_Sans } from 'next/font/google';
-import { Footer } from '@/components/layout/Footer';
-import { Navbar } from '@/components/layout/Navbar';
+import { Suspense } from 'react';
+import { AppChrome } from '@/components/layout/AppChrome';
 import { BRAND_INFO } from '@/constants/navigation';
 import { AlertProvider } from '@/context/AlertContext';
 import { AuthProvider } from '@/context/AuthContext';
@@ -22,9 +22,19 @@ export const metadata: Metadata = {
     template: `%s | ${BRAND_INFO.name}`,
   },
   description: BRAND_INFO.description,
+  icons: {
+    icon: [
+      {
+        url: BRAND_INFO.iconPath,
+        type: 'image/svg+xml',
+      },
+    ],
+    shortcut: BRAND_INFO.iconPath,
+    apple: BRAND_INFO.iconPath,
+  },
 };
 
-export default async function RootLayout({
+async function AppProviders({
   children,
 }: Readonly<{
   children: React.ReactNode;
@@ -32,17 +42,27 @@ export default async function RootLayout({
   const initialEvents = await getFeaturedEvents();
 
   return (
+    <AuthProvider>
+      <LanguageProvider initialEvents={initialEvents}>
+        <AlertProvider>
+          <AppChrome>{children}</AppChrome>
+        </AlertProvider>
+      </LanguageProvider>
+    </AuthProvider>
+  );
+}
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
     <html lang="id" className={plusJakartaSans.variable}>
       <body className="min-h-screen flex flex-col">
-        <AuthProvider>
-          <LanguageProvider initialEvents={initialEvents}>
-            <AlertProvider>
-              <Navbar />
-              <main className="flex-1 flex flex-col">{children}</main>
-              <Footer />
-            </AlertProvider>
-          </LanguageProvider>
-        </AuthProvider>
+        <Suspense fallback={null}>
+          <AppProviders>{children}</AppProviders>
+        </Suspense>
       </body>
     </html>
   );
