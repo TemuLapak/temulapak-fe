@@ -1,6 +1,6 @@
 export const APP_ROUTES = {
   HOME: '/',
-  EVENTS: '/event',
+  EVENTS: '/explore-event',
   HOST_EVENT: '/host-event',
   TRUST_SECTION: '/#aman',
   EO_SECTION: '/#eo',
@@ -20,6 +20,7 @@ export const APP_ROUTES = {
   BUSINESS_PROFILE: '/business-profile',
   PROFILE: '/profile',
   PROFILE_EDIT: '/profile/edit',
+  MSME_EXPLORE_EVENT: '/explore-event',
 } as const;
 
 export const WORKSPACE_ROUTE_PREFIXES: readonly string[] = [
@@ -29,4 +30,5 @@ export const WORKSPACE_ROUTE_PREFIXES: readonly string[] = [
   APP_ROUTES.VERIFICATION,
   APP_ROUTES.BUSINESS_PROFILE,
   APP_ROUTES.PROFILE,
+  APP_ROUTES.MSME_EXPLORE_EVENT,
 ];

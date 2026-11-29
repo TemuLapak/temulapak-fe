@@ -8,7 +8,7 @@ import type {
 import type { PaymentMethod } from "@/types/payment";
 
 const API_BASE_URL = (
-  process.env.NEXT_PUBLIC_API_URL ?? ""
+  process.env.NEXT_PUBLIC_API_BASE_URL ?? ""
 ).replace(/\/+$/, "");
 
 function getAuthHeaders(): HeadersInit {
