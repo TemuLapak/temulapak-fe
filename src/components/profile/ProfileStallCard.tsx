@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
 import { AwningBanner } from '@/components/ui/awningbanner';
 import { BrandLogo } from '@/components/ui/brandlogo';
 import {
@@ -11,7 +10,6 @@ import {
 } from '@/components/ui/WorkspaceIcons';
 import { PROFILE_PAGE_COPY, ROLE_DISPLAY_META } from '@/constants/profile';
 import { APP_ROUTES } from '@/constants/routes';
-import { useAlert } from '@/context/AlertContext';
 import { UserProfile } from '@/types/profile';
 
 interface ProfileStallCardProps {
@@ -24,34 +22,8 @@ function resolveFirstName(fullName: string): string {
 }
 
 export function ProfileStallCard({ profile }: ProfileStallCardProps) {
-  const alert = useAlert();
-  const [actionsOpen, setActionsOpen] = useState(false);
-  const actionsMenuRef = useRef<HTMLDivElement>(null);
-
   const roleMeta = ROLE_DISPLAY_META[profile.role] ?? ROLE_DISPLAY_META.msme;
   const firstName = resolveFirstName(profile.name);
-
-  useEffect(() => {
-    function handleOutsideClick(event: MouseEvent) {
-      if (
-        actionsMenuRef.current &&
-        !actionsMenuRef.current.contains(event.target as Node)
-      ) {
-        setActionsOpen(false);
-      }
-    }
-    document.addEventListener('mousedown', handleOutsideClick);
-    return () => document.removeEventListener('mousedown', handleOutsideClick);
-  }, []);
-
-  async function handleCopyUserId() {
-    try {
-      await navigator.clipboard.writeText(profile.id);
-      alert.success(PROFILE_PAGE_COPY.view.copiedIdSuccessMessage);
-    } finally {
-      setActionsOpen(false);
-    }
-  }
 
   return (
     <section className="relative rounded-[24px] bg-[#F97316] border-2 border-[#1F2937] shadow-[0_6px_0_#1F2937] overflow-visible">
@@ -102,51 +74,10 @@ export function ProfileStallCard({ profile }: ProfileStallCardProps) {
               </div>
             </div>
 
-            <div className="flex flex-row md:flex-col items-center md:items-end justify-between md:justify-center gap-4 self-stretch">
-              <div ref={actionsMenuRef} className="relative order-2 md:order-1">
-                <button
-                  type="button"
-                  onClick={() => setActionsOpen((prev) => !prev)}
-                  aria-label={PROFILE_PAGE_COPY.view.moreActionsAriaLabel}
-                  aria-expanded={actionsOpen}
-                  className="w-10 h-10 rounded-full bg-white border-2 border-[#1F2937] flex items-center justify-center text-[#1F2937] hover:bg-[#FFF7ED] transition-colors cursor-pointer"
-                >
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    className="w-5 h-5"
-                    aria-hidden="true"
-                  >
-                    <circle cx="12" cy="5" r="1.8" />
-                    <circle cx="12" cy="12" r="1.8" />
-                    <circle cx="12" cy="19" r="1.8" />
-                  </svg>
-                </button>
-
-                {actionsOpen && (
-                  <div className="absolute right-0 mt-2 w-48 rounded-2xl bg-white border-2 border-[#1F2937] shadow-[0_6px_0_#1F2937] p-1.5 z-30">
-                    <Link
-                      href={APP_ROUTES.PROFILE_EDIT}
-                      onClick={() => setActionsOpen(false)}
-                      className="flex items-center gap-2 px-3 py-2 rounded-xl text-[13px] font-bold text-[#1F2937] hover:bg-[#FFF7ED] no-underline"
-                    >
-                      <PencilOutlineIcon className="w-3.5 h-3.5" />
-                      <span>{PROFILE_PAGE_COPY.view.editButtonLabel}</span>
-                    </Link>
-                    <button
-                      type="button"
-                      onClick={() => void handleCopyUserId()}
-                      className="w-full text-left px-3 py-2 rounded-xl text-[13px] font-bold text-[#4B5563] hover:bg-[#FFF7ED] cursor-pointer"
-                    >
-                      {PROFILE_PAGE_COPY.view.copyIdActionLabel}
-                    </button>
-                  </div>
-                )}
-              </div>
-
+            <div className="flex items-center md:justify-end shrink-0">
               <Link
                 href={APP_ROUTES.PROFILE_EDIT}
-                className="order-1 md:order-2 inline-flex items-center justify-center gap-2 min-h-[46px] px-6 rounded-full bg-white border-2 border-[#1F2937] text-[15px] font-extrabold text-[#1F2937] hover:bg-[#FFF7ED] no-underline transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 rounded-full bg-white border-2 border-[#1F2937] text-[15px] font-extrabold text-[#1F2937] hover:bg-[#FFF7ED] no-underline transition-colors whitespace-nowrap"
               >
                 <PencilOutlineIcon className="w-4 h-4" />
                 <span>{PROFILE_PAGE_COPY.view.editButtonLabel}</span>
