@@ -23,6 +23,12 @@ function isNavItemActive(pathname: string, item: WorkspaceNavItem): boolean {
   if (item.exact) {
     return pathname === item.href;
   }
+  if (
+    item.href === APP_ROUTES.EVENTS &&
+    pathname.startsWith(APP_ROUTES.EVENT_WORKSPACE)
+  ) {
+    return true;
+  }
   return pathname === item.href || pathname.startsWith(`${item.href}/`);
 }
 

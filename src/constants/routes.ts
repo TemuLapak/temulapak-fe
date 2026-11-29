@@ -21,6 +21,10 @@ export const APP_ROUTES = {
   PROFILE: '/profile',
   PROFILE_EDIT: '/profile/edit',
   MSME_EXPLORE_EVENT: '/explore-event',
+  EVENT_WORKSPACE: '/events',
+  EVENT_CREATE: '/events/create',
+  EVENT_DETAIL: (id: string) => `/events/${encodeURIComponent(id)}`,
+  EVENT_EDIT: (id: string) => `/events/${encodeURIComponent(id)}/edit`,
 } as const;
 
 export const WORKSPACE_ROUTE_PREFIXES: readonly string[] = [
@@ -31,4 +35,5 @@ export const WORKSPACE_ROUTE_PREFIXES: readonly string[] = [
   APP_ROUTES.BUSINESS_PROFILE,
   APP_ROUTES.PROFILE,
   APP_ROUTES.MSME_EXPLORE_EVENT,
+  APP_ROUTES.EVENT_WORKSPACE,
 ];
