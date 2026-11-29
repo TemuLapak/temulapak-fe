@@ -58,7 +58,7 @@ export const WORKSPACE_SIDEBAR_BY_ROLE: Record<
         {
           id: 'applicants',
           label: 'Applicants',
-          href: APP_ROUTES.MY_REGISTRATIONS,
+          href: APP_ROUTES.APPLICANTS,
           icon: 'registrations',
         },
         {

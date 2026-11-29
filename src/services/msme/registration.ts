@@ -11,11 +11,166 @@ const API_BASE_URL = (
   process.env.NEXT_PUBLIC_API_BASE_URL ?? ""
 ).replace(/\/+$/, "");
 
+let cachedMsmeId: string | null = null;
+
+function getStoredToken(): string | null {
+  if (typeof window === "undefined") return null;
+
+  const directToken =
+    localStorage.getItem("temulapak_access_token") ??
+    sessionStorage.getItem("temulapak_access_token") ??
+    localStorage.getItem("token") ??
+    localStorage.getItem("accessToken") ??
+    localStorage.getItem("access_token") ??
+    sessionStorage.getItem("token") ??
+    sessionStorage.getItem("accessToken") ??
+    sessionStorage.getItem("access_token");
+
+  if (directToken) {
+    return directToken.replace(/^Bearer\s+/i, "").trim();
+  }
+
+  const sbKey = Object.keys(localStorage).find(
+    (key) => key.startsWith("sb-") && key.endsWith("-auth-token")
+  );
+  if (sbKey) {
+    try {
+      const raw = localStorage.getItem(sbKey);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        const sbToken =
+          parsed?.access_token ?? parsed?.currentSession?.access_token;
+        if (typeof sbToken === "string" && sbToken.length > 0) {
+          return sbToken;
+        }
+      }
+    } catch {
+      // Abaikan jika gagal mem-parsing JSON sesi Supabase
+    }
+  }
+
+  return null;
+}
+
+function extractMsmeIdFromObject(obj: unknown): string | null {
+  if (!obj || typeof obj !== "object") return null;
+  const record = obj as Record<string, unknown>;
+  const nested =
+    record.msme && typeof record.msme === "object"
+      ? (record.msme as Record<string, unknown>)
+      : record.profile && typeof record.profile === "object"
+        ? (record.profile as Record<string, unknown>)
+        : null;
+
+  const candidate =
+    nested?.msme_id ??
+    nested?.msmeId ??
+    nested?.id ??
+    record.msme_id ??
+    record.msmeId ??
+    record.id;
+
+  return typeof candidate === "string" && candidate.trim().length > 0
+    ? candidate.trim()
+    : null;
+}
+
+function getStoredMsmeId(): string | null {
+  if (typeof window === "undefined") return null;
+
+  if (cachedMsmeId) return cachedMsmeId;
+
+  const directId =
+    localStorage.getItem("temulapak_msme_id") ??
+    localStorage.getItem("msmeId") ??
+    localStorage.getItem("msme_id") ??
+    sessionStorage.getItem("temulapak_msme_id") ??
+    sessionStorage.getItem("msmeId") ??
+    sessionStorage.getItem("msme_id");
+
+  if (directId && directId.trim().length > 0) {
+    cachedMsmeId = directId.trim();
+    return cachedMsmeId;
+  }
+
+  const rawUser =
+    localStorage.getItem("temulapak_user") ??
+    sessionStorage.getItem("temulapak_user") ??
+    localStorage.getItem("user");
+
+  if (rawUser) {
+    try {
+      const parsed = JSON.parse(rawUser);
+      const fromUser = extractMsmeIdFromObject(parsed);
+      if (fromUser) {
+        cachedMsmeId = fromUser;
+        return cachedMsmeId;
+      }
+    } catch {
+      // Abaikan jika gagal mem-parsing JSON user
+    }
+  }
+
+  return null;
+}
+
+async function resolveMsmeId(): Promise<string | null> {
+  const existing = getStoredMsmeId();
+  if (existing) return existing;
+
+  if (typeof window === "undefined") return null;
+
+  const candidateEndpoints = ["/profiles/me", "/msme/me", "/auth/me"];
+
+  for (const path of candidateEndpoints) {
+    try {
+      const res = await authorizedFetch(`${API_BASE_URL}${path}`, {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        cache: "no-store",
+      });
+
+      if (!res.ok) continue;
+
+      const json = await res.json().catch(() => null);
+      const payload = json?.data ?? json;
+      const resolved = extractMsmeIdFromObject(payload);
+
+      if (resolved) {
+        cachedMsmeId = resolved;
+        localStorage.setItem("temulapak_msme_id", resolved);
+        return resolved;
+      }
+    } catch {
+      // Lanjut ke endpoint kandidat berikutnya
+    }
+  }
+
+  return null;
+}
+
 function getAuthHeaders(): HeadersInit {
-  if (typeof window === "undefined") return {};
-  const token =
-    localStorage.getItem("token") ?? localStorage.getItem("accessToken");
+  const token = getStoredToken();
   return token ? { Authorization: `Bearer ${token}` } : {};
+}
+
+async function authorizedFetch(
+  endpoint: string,
+  init: RequestInit = {}
+): Promise<Response> {
+  const headers = new Headers(init.headers);
+  const authHeaders = getAuthHeaders() as Record<string, string>;
+
+  if (authHeaders.Authorization && !headers.has("Authorization")) {
+    headers.set("Authorization", authHeaders.Authorization);
+  }
+
+  return fetch(endpoint, {
+    ...init,
+    headers,
+  });
 }
 
 function normalizeStatus(raw: unknown): RegistrationStatus {
@@ -77,7 +232,7 @@ export function normalizeEventSummary(
 
   return {
     id: String(raw.id ?? ""),
-    name: String(raw.name ?? raw.title ?? "Event"),
+    name: String(raw.name ?? raw.event_name ?? raw.title ?? "Event"),
     eoName: raw.eoName
       ? String(raw.eoName)
       : raw.organizerName
@@ -94,7 +249,9 @@ export function normalizeEventSummary(
         ? String(raw.event_theme)
         : undefined,
     availableBooths:
-      available !== undefined && available !== null ? Number(available) : undefined,
+      available !== undefined && available !== null
+        ? Number(available)
+        : undefined,
     description: raw.description ? String(raw.description) : undefined,
   };
 }
@@ -114,6 +271,7 @@ export function normalizeRegistration(
       raw.eventName ??
         raw.event_name ??
         raw.eventTitle ??
+        eventObj?.event_name ??
         eventObj?.name ??
         eventObj?.title ??
         "Event"
@@ -121,6 +279,7 @@ export function normalizeRegistration(
     eventDate: String(
       raw.eventDate ??
         raw.event_date ??
+        eventObj?.start_date ??
         eventObj?.date ??
         eventObj?.startDate ??
         new Date().toISOString()
@@ -145,20 +304,26 @@ export function normalizeRegistration(
       raw.agreementSigned ?? raw.agreement_signed ?? false
     ),
     createdAt: String(
-      raw.createdAt ?? raw.created_at ?? new Date().toISOString()
+      raw.registered_at ??
+        raw.createdAt ??
+        raw.created_at ??
+        new Date().toISOString()
     ),
   };
 }
 
 export async function fetchEvents(): Promise<EventSummary[]> {
-  const res = await fetch(`${API_BASE_URL}/events`, {
+  const res = await authorizedFetch(`${API_BASE_URL}/events`, {
     method: "GET",
     headers: {
       "Content-Type": "application/json",
-      ...getAuthHeaders(),
     },
     cache: "no-store",
   });
+
+  if (res.status === 401) {
+    throw new Error("Sesi login berakhir atau belum login. Silakan login kembali.");
+  }
 
   if (!res.ok) {
     throw new Error(`Gagal memuat event (status ${res.status})`);
@@ -187,6 +352,7 @@ export async function createRegistration(
   if (hasFiles) {
     const formData = new FormData();
     formData.append("eventId", eventId);
+    formData.append("event_id", eventId);
     formData.append("businessName", values.businessName);
     formData.append("category", values.category);
     formData.append("description", values.description);
@@ -198,22 +364,19 @@ export async function createRegistration(
       formData.append("documents", file);
     });
 
-    res = await fetch(endpoint, {
+    res = await authorizedFetch(endpoint, {
       method: "POST",
-      headers: {
-        ...getAuthHeaders(),
-      },
       body: formData,
     });
   } else {
-    res = await fetch(endpoint, {
+    res = await authorizedFetch(endpoint, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        ...getAuthHeaders(),
       },
       body: JSON.stringify({
         eventId,
+        event_id: eventId,
         businessName: values.businessName,
         category: values.category,
         description: values.description,
@@ -222,6 +385,10 @@ export async function createRegistration(
         agree: values.agree,
       }),
     });
+  }
+
+  if (res.status === 401) {
+    throw new Error("Sesi login berakhir atau belum login. Silakan login kembali.");
   }
 
   const data = await res.json().catch(() => null);
@@ -235,14 +402,29 @@ export async function createRegistration(
 }
 
 export async function fetchMyRegistrations(): Promise<Registration[]> {
-  const res = await fetch(`${API_BASE_URL}/registrations/my`, {
-    method: "GET",
-    headers: {
-      "Content-Type": "application/json",
-      ...getAuthHeaders(),
-    },
-    cache: "no-store",
-  });
+  const msmeId = await resolveMsmeId();
+  if (!msmeId) {
+    throw new Error("Sesi login berakhir atau belum login. Silakan login kembali.");
+  }
+
+  const res = await authorizedFetch(
+    `${API_BASE_URL}/registrations/msme/${encodeURIComponent(msmeId)}`,
+    {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      cache: "no-store",
+    }
+  );
+
+  if (res.status === 401) {
+    throw new Error("Sesi login berakhir atau belum login. Silakan login kembali.");
+  }
+
+  if (res.status === 404) {
+    return [];
+  }
 
   if (!res.ok) {
     throw new Error(`Gagal memuat pendaftaran (status ${res.status})`);
@@ -259,14 +441,20 @@ export async function fetchMyRegistrations(): Promise<Registration[]> {
 }
 
 export async function fetchRegistrationById(id: string): Promise<Registration> {
-  const res = await fetch(`${API_BASE_URL}/registrations/${id}`, {
-    method: "GET",
-    headers: {
-      "Content-Type": "application/json",
-      ...getAuthHeaders(),
-    },
-    cache: "no-store",
-  });
+  const res = await authorizedFetch(
+    `${API_BASE_URL}/registrations/${encodeURIComponent(id)}`,
+    {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      cache: "no-store",
+    }
+  );
+
+  if (res.status === 401) {
+    throw new Error("Sesi login berakhir atau belum login. Silakan login kembali.");
+  }
 
   if (!res.ok) {
     throw new Error(`Gagal memuat detail pendaftaran (status ${res.status})`);
@@ -280,14 +468,20 @@ export async function signAgreement(
   id: string,
   payload: { agreed: boolean; signatoryName: string }
 ) {
-  const res = await fetch(`${API_BASE_URL}/registrations/${id}/agreement`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      ...getAuthHeaders(),
-    },
-    body: JSON.stringify(payload),
-  });
+  const res = await authorizedFetch(
+    `${API_BASE_URL}/registrations/${encodeURIComponent(id)}/agreement`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(payload),
+    }
+  );
+
+  if (res.status === 401) {
+    throw new Error("Sesi login berakhir atau belum login. Silakan login kembali.");
+  }
 
   const data = await res.json().catch(() => null);
   if (!res.ok) {
@@ -302,14 +496,20 @@ export async function submitPayment(
   id: string,
   payload: { paymentMethod: PaymentMethod }
 ) {
-  const res = await fetch(`${API_BASE_URL}/registrations/${id}/payment`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      ...getAuthHeaders(),
-    },
-    body: JSON.stringify(payload),
-  });
+  const res = await authorizedFetch(
+    `${API_BASE_URL}/registrations/${encodeURIComponent(id)}/payment`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(payload),
+    }
+  );
+
+  if (res.status === 401) {
+    throw new Error("Sesi login berakhir atau belum login. Silakan login kembali.");
+  }
 
   const data = await res.json().catch(() => null);
   if (!res.ok) {
