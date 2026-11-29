@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
 import { Plus_Jakarta_Sans } from 'next/font/google';
 import { Suspense } from 'react';
-import { Footer } from '@/components/layout/Footer';
-import { Navbar } from '@/components/layout/Navbar';
+import { AppChrome } from '@/components/layout/AppChrome';
 import { BRAND_INFO } from '@/constants/navigation';
 import { AlertProvider } from '@/context/AlertContext';
 import { AuthProvider } from '@/context/AuthContext';
@@ -46,9 +45,7 @@ async function AppProviders({
     <AuthProvider>
       <LanguageProvider initialEvents={initialEvents}>
         <AlertProvider>
-          <Navbar />
-          <main className="flex-1 flex flex-col">{children}</main>
-          <Footer />
+          <AppChrome>{children}</AppChrome>
         </AlertProvider>
       </LanguageProvider>
     </AuthProvider>
