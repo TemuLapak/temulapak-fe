@@ -68,7 +68,7 @@ export function GoogleCallbackHandler() {
           session.user.name,
           dict.googleCallback.successMessage
         );
-        router.replace(APP_ROUTES.HOME);
+        router.replace(APP_ROUTES.PROFILE);
         router.refresh();
       } catch (err) {
         const message =

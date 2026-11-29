@@ -12,4 +12,20 @@ export const APP_ROUTES = {
   REFUND_MOU: '/legal/refund-mou',
   PRIVACY: '/legal/privacy',
   CONTACT: '/contact',
+  DASHBOARD: '/dashboard',
+  MY_REGISTRATIONS: '/my-registrations',
+  PAYMENTS: '/payments',
+  VERIFICATION: '/verification',
+  BUSINESS_PROFILE: '/business-profile',
+  PROFILE: '/profile',
+  PROFILE_EDIT: '/profile/edit',
 } as const;
+
+export const WORKSPACE_ROUTE_PREFIXES: readonly string[] = [
+  APP_ROUTES.DASHBOARD,
+  APP_ROUTES.MY_REGISTRATIONS,
+  APP_ROUTES.PAYMENTS,
+  APP_ROUTES.VERIFICATION,
+  APP_ROUTES.BUSINESS_PROFILE,
+  APP_ROUTES.PROFILE,
+];

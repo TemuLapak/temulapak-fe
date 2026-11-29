@@ -62,9 +62,11 @@ export function LoginForm() {
 
       const redirectParam = searchParams.get(AUTH_URL_PARAMS.REDIRECT);
       const safeTarget =
-        redirectParam && redirectParam.startsWith('/')
+        redirectParam &&
+        redirectParam.startsWith('/') &&
+        !redirectParam.startsWith('//')
           ? redirectParam
-          : APP_ROUTES.HOME;
+          : APP_ROUTES.PROFILE;
 
       router.push(safeTarget);
       router.refresh();
