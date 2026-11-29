@@ -1,10 +1,5 @@
 import { EventFilterTab, EventTheme } from '@/types/event';
 
-export const EVENT_AUTH_STORAGE_KEYS = {
-  ACCESS_TOKEN: 'access_token',
-  USER: 'user',
-} as const;
-
 export const EVENT_API_ENDPOINTS = {
   LIST: '/events',
   MINE: '/events/mine',
@@ -87,6 +82,7 @@ export const EVENT_PAGE_COPY = {
     titleHighlight: 'events',
     subtitle: 'Manage the events you organize.',
     createButtonLabel: '+ Create event',
+    createFirstButtonLabel: '+ Create your first event',
     countSingular: 'event',
     countPlural: 'events',
     tableHeaders: {
@@ -99,11 +95,12 @@ export const EVENT_PAGE_COPY = {
     boothsOfConnector: 'of',
     viewButtonLabel: 'View',
     editButtonLabel: 'Edit',
-    emptyTitle: 'No events found',
+    emptyTitle: "You haven't created any events yet",
     emptyDescription:
-      'Create your first bazaar event to publish booth slots and receive MSME applications.',
+      'Create your first bazaar event to publish booth slots and start receiving applications from MSMEs.',
+    emptyFilteredTitle: 'No events in this category',
     emptyFilteredDescription:
-      'No events match the selected filter tab right now.',
+      'There are no events matching the selected filter tab right now.',
   },
   browseEvents: {
     titleLeading: 'Browse',

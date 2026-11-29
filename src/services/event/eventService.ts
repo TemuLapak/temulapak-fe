@@ -1,6 +1,5 @@
 import {
   EVENT_API_ENDPOINTS,
-  EVENT_AUTH_STORAGE_KEYS,
   EVENT_PAGE_COPY,
   EVENT_THEME_LABELS,
 } from '@/constants/event';
@@ -13,6 +12,7 @@ import {
   RegistrationWindowState,
   UpsertEventPayload,
 } from '@/types/event';
+import { AUTH_STORAGE_KEYS } from '@/constants/auth';
 
 interface ApiEnvelope<T> {
   success?: boolean;
@@ -34,20 +34,30 @@ function getApiBaseUrl(): string {
 function getAccessToken(): string | null {
   if (typeof window === 'undefined') return null;
 
-  const directToken = window.localStorage.getItem(
-    EVENT_AUTH_STORAGE_KEYS.ACCESS_TOKEN
-  );
+  const directToken =
+    window.localStorage.getItem(AUTH_STORAGE_KEYS.ACCESS_TOKEN) ||
+    window.localStorage.getItem('access_token');
   if (directToken) return directToken;
 
-  const rawUser = window.localStorage.getItem(EVENT_AUTH_STORAGE_KEYS.USER);
+  const rawUser =
+    window.localStorage.getItem(AUTH_STORAGE_KEYS.USER) ||
+    window.localStorage.getItem('user');
   if (!rawUser) return null;
 
   try {
     const parsed = JSON.parse(rawUser) as {
       access_token?: string;
+      accessToken?: string;
       token?: string;
+      session?: { access_token?: string };
     };
-    return parsed.access_token || parsed.token || null;
+    return (
+      parsed.access_token ||
+      parsed.accessToken ||
+      parsed.session?.access_token ||
+      parsed.token ||
+      null
+    );
   } catch {
     return null;
   }
