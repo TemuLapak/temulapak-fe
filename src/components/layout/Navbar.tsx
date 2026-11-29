@@ -15,6 +15,7 @@ import { BRAND_INFO, MAIN_NAV_ITEMS } from '@/constants/navigation';
 import { APP_ROUTES } from '@/constants/routes';
 import { useAuth } from '@/context/AuthContext';
 import { useLanguage } from '@/context/LanguageContext';
+import { useSmartNavbar } from '@/hooks/useSmartNavbar';
 import { NavItem } from '@/types/navigation';
 
 export function Navbar() {
@@ -25,6 +26,7 @@ export function Navbar() {
   const { dictionary } = useLanguage();
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const { isVisible, isScrolled } = useSmartNavbar(pathname, dropdownOpen);
 
   const isAuthPage =
     pathname === APP_ROUTES.LOGIN ||
@@ -54,8 +56,18 @@ export function Navbar() {
   }
 
   return (
-    <>
-      <header className="bg-white border-b-2 border-[#1F2937]">
+    <div
+      className={`sticky top-0 z-40 transition-transform duration-300 ease-out ${
+        isVisible ? 'translate-y-0' : '-translate-y-full'
+      }`}
+    >
+      <header
+        className={`bg-white border-b-2 border-[#1F2937] transition-shadow duration-300 ${
+          isScrolled && isVisible
+            ? 'shadow-[0_6px_20px_rgba(31,41,55,0.08)]'
+            : ''
+        }`}
+      >
         <div className="tl-wrap flex items-center justify-between gap-4 min-h-[72px] flex-wrap">
           <Link
             href={APP_ROUTES.HOME}
@@ -142,6 +154,6 @@ export function Navbar() {
       </header>
 
       <AwningBanner flapCount={14} size="default" colorScheme="teal" />
-    </>
+    </div>
   );
 }

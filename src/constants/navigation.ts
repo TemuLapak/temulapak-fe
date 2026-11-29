@@ -41,3 +41,8 @@ export const FOOTER_LINKS: FooterLink[] = [
   { id: 'privacy', label: 'Kebijakan Privasi', href: APP_ROUTES.PRIVACY },
   { id: 'contact', label: 'Hubungi Kami', href: APP_ROUTES.CONTACT },
 ];
+
+export const NAVBAR_SCROLL_CONFIG = {
+  TOP_VISIBILITY_THRESHOLD_PX: 80,
+  SCROLL_DIRECTION_DELTA_PX: 8,
+} as const;
