@@ -13,6 +13,7 @@ export const AUTH_API_ENDPOINTS = {
   FORGOT_PASSWORD: '/auth/forgot-password',
   VERIFY_RECOVERY: '/auth/verify-recovery',
   RESET_PASSWORD: '/auth/reset-password',
+  ME: '/api/auth/me',
 } as const;
 
 export const AUTH_STORAGE_KEYS = {
