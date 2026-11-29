@@ -13,7 +13,6 @@ import {
   RegistrationWindowState,
   UpsertEventPayload,
 } from '@/types/event';
-import { AUTH_STORAGE_KEYS } from '@/constants/auth';
 
 interface ApiEnvelope<T> {
   success?: boolean;
@@ -36,27 +35,19 @@ function getAccessToken(): string | null {
   if (typeof window === 'undefined') return null;
 
   const directToken = window.localStorage.getItem(
-    AUTH_STORAGE_KEYS.ACCESS_TOKEN
+    EVENT_AUTH_STORAGE_KEYS.ACCESS_TOKEN
   );
   if (directToken) return directToken;
 
-  const rawUser = window.localStorage.getItem(AUTH_STORAGE_KEYS.USER);
+  const rawUser = window.localStorage.getItem(EVENT_AUTH_STORAGE_KEYS.USER);
   if (!rawUser) return null;
 
   try {
     const parsed = JSON.parse(rawUser) as {
       access_token?: string;
-      accessToken?: string;
       token?: string;
-      session?: { access_token?: string };
     };
-    return (
-      parsed.access_token ||
-      parsed.accessToken ||
-      parsed.session?.access_token ||
-      parsed.token ||
-      null
-    );
+    return parsed.access_token || parsed.token || null;
   } catch {
     return null;
   }
