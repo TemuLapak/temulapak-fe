@@ -11,12 +11,17 @@ import {
 import { APP_ROUTES } from '@/constants/routes';
 import {
   fetchAllEvents,
+  fetchEventRecommendations,
   formatCurrencyIdr,
   formatEventDateRange,
   getRegistrationWindowSummary,
   getThemeDisplayLabel,
 } from '@/services/event/eventService';
-import { EventItem, EventTheme } from '@/types/event';
+import {
+  EventItem,
+  EventRecommendation,
+  EventTheme,
+} from '@/types/event';
 
 export function BrowseEventsView() {
   const [events, setEvents] = useState<EventItem[]>([]);
@@ -24,6 +29,15 @@ export function BrowseEventsView() {
   const [selectedTheme, setSelectedTheme] = useState<EventTheme | ''>('');
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [recommendations, setRecommendations] = useState<
+    EventRecommendation[] | null
+  >(null);
+  const [isLoadingRecommendations, setIsLoadingRecommendations] =
+    useState(false);
+  const [recommendationError, setRecommendationError] = useState<string | null>(
+    null
+  );
+  const [showRecommendations, setShowRecommendations] = useState(false);
 
   const loadEvents = useCallback(async () => {
     setIsLoading(true);
@@ -57,6 +71,53 @@ export function BrowseEventsView() {
       );
     });
   }, [events, searchQuery, selectedTheme]);
+
+  const recommendedEvents = useMemo(
+    () =>
+      (recommendations ?? []).flatMap((recommendation) => {
+        const event = events.find(
+          (item) => String(item.id) === String(recommendation.event_id)
+        );
+        return event ? [{ event, recommendation }] : [];
+      }),
+    [events, recommendations]
+  );
+
+  const displayedEvents = useMemo(
+    () =>
+      showRecommendations
+        ? recommendedEvents
+        : filteredEvents.map((event) => ({ event, recommendation: null })),
+    [filteredEvents, recommendedEvents, showRecommendations]
+  );
+
+  const handleRecommendationsClick = useCallback(async () => {
+    if (showRecommendations) {
+      setShowRecommendations(false);
+      return;
+    }
+
+    if (recommendations !== null) {
+      setShowRecommendations(true);
+      return;
+    }
+
+    setIsLoadingRecommendations(true);
+    setRecommendationError(null);
+    try {
+      const data = await fetchEventRecommendations();
+      setRecommendations(data);
+      setShowRecommendations(true);
+    } catch (err) {
+      setRecommendationError(
+        err instanceof Error
+          ? err.message
+          : EVENT_PAGE_COPY.browseEvents.recommendationsErrorTitle
+      );
+    } finally {
+      setIsLoadingRecommendations(false);
+    }
+  }, [recommendations, showRecommendations]);
 
   return (
     <div className="flex flex-col gap-6">
@@ -95,7 +156,37 @@ export function BrowseEventsView() {
             </option>
           ))}
         </select>
+
+        <button
+          type="button"
+          onClick={() => void handleRecommendationsClick()}
+          disabled={isLoadingRecommendations}
+          aria-pressed={showRecommendations}
+          className="inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-xl border-2 border-[#1F2937] bg-[var(--tl-orange)] px-5 text-[14px] font-extrabold text-[#1F2937] transition-colors hover:bg-[var(--tl-orange-hover)] focus:outline-none focus:ring-2 focus:ring-[#0F766E] disabled:cursor-wait disabled:opacity-70"
+        >
+          {isLoadingRecommendations
+            ? EVENT_PAGE_COPY.browseEvents.recommendationsLoadingLabel
+            : showRecommendations
+              ? EVENT_PAGE_COPY.browseEvents.showAllEventsButtonLabel
+              : EVENT_PAGE_COPY.browseEvents.recommendationsButtonLabel}
+        </button>
       </div>
+
+      {recommendationError && (
+        <div
+          role="alert"
+          className="rounded-xl border-2 border-[#1F2937] bg-white px-4 py-3 text-[14px] text-[#991B1B]"
+        >
+          <strong>{EVENT_PAGE_COPY.browseEvents.recommendationsErrorTitle}:</strong>{' '}
+          {recommendationError}
+        </div>
+      )}
+
+      {showRecommendations && (
+        <p className="m-0 text-[14px] text-[#6B7280]">
+          {EVENT_PAGE_COPY.browseEvents.recommendationsIntro}
+        </p>
+      )}
 
       {isLoading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
@@ -120,18 +211,22 @@ export function BrowseEventsView() {
             {EVENT_PAGE_COPY.common.retryButton}
           </button>
         </div>
-      ) : filteredEvents.length === 0 ? (
+      ) : displayedEvents.length === 0 ? (
         <div className="rounded-[24px] bg-white border-2 border-[#1F2937] shadow-[0_6px_0_#1F2937] p-12 text-center flex flex-col items-center gap-2">
           <h2 className="text-[18px] font-extrabold text-[#1F2937] m-0">
-            {EVENT_PAGE_COPY.browseEvents.emptyTitle}
+            {showRecommendations
+              ? EVENT_PAGE_COPY.browseEvents.recommendationsEmptyTitle
+              : EVENT_PAGE_COPY.browseEvents.emptyTitle}
           </h2>
           <p className="text-[14px] text-[#6B7280] max-w-md m-0">
-            {EVENT_PAGE_COPY.browseEvents.emptyDescription}
+            {showRecommendations
+              ? EVENT_PAGE_COPY.browseEvents.recommendationsEmptyDescription
+              : EVENT_PAGE_COPY.browseEvents.emptyDescription}
           </p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-          {filteredEvents.map((ev) => {
+          {displayedEvents.map(({ event: ev, recommendation }) => {
             const quota = Math.max(0, Number(ev.booth_quota || 0));
             const registered = Math.max(0, Number(ev.registered_count || 0));
             const remaining = Math.max(0, quota - registered);
@@ -161,11 +256,17 @@ export function BrowseEventsView() {
 
                 <div className="p-5 flex-1 flex flex-col justify-between gap-4">
                   <div className="flex flex-col gap-2.5">
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <EventStatusPill
                         label={getThemeDisplayLabel(ev.theme)}
                         tone="orange"
                       />
+                      {recommendation && (
+                        <EventStatusPill
+                          label={`${EVENT_PAGE_COPY.browseEvents.recommendationRankPrefix}${recommendation.ranking}`}
+                          tone="teal"
+                        />
+                      )}
                       <EventStatusPill
                         label={windowInfo.label}
                         tone={statusTone}
