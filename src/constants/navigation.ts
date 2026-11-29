@@ -20,7 +20,7 @@ export const MAIN_NAV_ITEMS: NavItem[] = [
   {
     id: 'explore',
     label: 'Jelajah Event',
-    href: APP_ROUTES.EVENT_SECTION,
+    href: APP_ROUTES.MSME_EXPLORE_EVENT,
     segment: 'event',
   },
   {
