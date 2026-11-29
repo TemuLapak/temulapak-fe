@@ -4,8 +4,9 @@ import { APP_ROUTES } from './routes';
 export const BRAND_INFO = {
   name: 'TemuLapak',
   tagline: 'Temukan Lapak, Temui Panggungnya!',
-  description:
-    'Platform kurasi yang mempertemukan UMKM dan penyelenggara bazar terverifikasi secara transparan.',
+  description:'Platform kurasi yang mempertemukan UMKM dan penyelenggara bazar terverifikasi secara transparan.',
+  iconPath: '/logo.svg',
+  appleIconPath: '/apple-touch-icon.png',
 } as const;
 
 export const MAIN_NAV_ITEMS: NavItem[] = [

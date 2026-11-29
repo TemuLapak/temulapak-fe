@@ -23,6 +23,16 @@ export const metadata: Metadata = {
     template: `%s | ${BRAND_INFO.name}`,
   },
   description: BRAND_INFO.description,
+  icons: {
+    icon: [
+      {
+        url: BRAND_INFO.iconPath,
+        type: 'image/svg+xml',
+      },
+    ],
+    shortcut: BRAND_INFO.iconPath,
+    apple: BRAND_INFO.iconPath,
+  },
 };
 
 async function AppProviders({
