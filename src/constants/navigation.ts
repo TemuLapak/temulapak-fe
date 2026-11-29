@@ -7,6 +7,7 @@ export const BRAND_INFO = {
   description:'Platform kurasi yang mempertemukan UMKM dan penyelenggara bazar terverifikasi secara transparan.',
   iconPath: '/logo.svg',
   appleIconPath: '/apple-touch-icon.png',
+  logoWithTextPath: '/logowtext.svg',
 } as const;
 
 export const MAIN_NAV_ITEMS: NavItem[] = [
