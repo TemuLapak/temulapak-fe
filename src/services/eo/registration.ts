@@ -3,6 +3,7 @@ import type {
   RegistrationStatus,
   VerificationType,
 } from "@/types/registration";
+import { normalizeMsmeProfile, type MsmeBusinessProfile } from "@/services/msme/profile";
 
 const API_BASE_URL = (
   process.env.NEXT_PUBLIC_API_BASE_URL ?? ""
@@ -169,6 +170,9 @@ export function normalizeEoApplicant(
         eventObj?.date ??
         new Date().toISOString()
     ),
+    msmeId: String(msmeObj?.id ?? raw.msme_id ?? raw.msmeId ?? "") || undefined,
+    profileId : String(msmeObj?.profile_id ?? raw.profile_id ?? raw.profileId ?? "") ||
+      undefined,
     businessName: String(
       msmeObj?.msme_name ??
         raw.businessName ??
@@ -364,4 +368,37 @@ export async function updateApplicantStatus(
   }
 
   return data;
+}
+
+export async function fetchMsmeDetailForEo(ids: {
+  msmeId?: string;
+  profileId?: string;
+}): Promise<MsmeBusinessProfile | null> {
+  const endpoint = ids.msmeId
+    ? `${API_BASE_URL}/msmes/${encodeURIComponent(ids.msmeId)}`
+    : ids.profileId
+      ? `${API_BASE_URL}/msmes/by-profile/${encodeURIComponent(ids.profileId)}`
+      : null;
+
+  if (!endpoint) return null;
+
+  const res = await authorizedFetch(endpoint, {
+    method: "GET",
+    headers: { "Content-Type": "application/json" },
+    cache: "no-store",
+  });
+
+  if (res.status === 401) {
+    throw new Error("Sesi login berakhir atau belum login. Silakan login kembali.");
+  }
+  if (res.status === 404) return null;
+
+  const json = await res.json().catch(() => null);
+  if (!res.ok) {
+    throw new Error(json?.message || `Gagal memuat detail UMKM (status ${res.status})`);
+  }
+
+  const data = json?.data ?? json;
+  if (!data || !data.id) return null;
+  return normalizeMsmeProfile(data);
 }

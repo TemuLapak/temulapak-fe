@@ -61,7 +61,7 @@ async function authorizedFetch(endpoint: string, init: RequestInit = {}) {
   return fetch(endpoint, { ...init, headers });
 }
 
-function normalizeMsmeProfile(raw: Record<string, unknown>): MsmeBusinessProfile {
+export function normalizeMsmeProfile(raw: Record<string, unknown>): MsmeBusinessProfile {
   const rawProducts = Array.isArray(raw.products) ? raw.products : [];
   return {
     id: String(raw.id ?? ""),
