@@ -31,7 +31,9 @@ export interface Registration {
   id: string;
   eventId: string;
   eventName: string;
-  eventDate: string; // ISO
+  eventDate: string;
+  msmeId?: string;
+  profileId?: string; 
   businessName: string;
   category: MsmeCategory | string;
   description: string;
@@ -41,7 +43,7 @@ export interface Registration {
   status: RegistrationStatus;
   rejectionReason?: string;
   agreementSigned?: boolean;
-  createdAt: string; // ISO
+  createdAt: string;
 }
 
 export interface EventSummary {

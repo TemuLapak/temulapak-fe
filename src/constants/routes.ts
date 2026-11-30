@@ -25,7 +25,8 @@ export const APP_ROUTES = {
   EVENT_CREATE: '/events/create',
   EVENT_DETAIL: (id: string) => `/events/${encodeURIComponent(id)}`,
   EVENT_EDIT: (id: string) => `/events/${encodeURIComponent(id)}/edit`,
-  APPLICANTS: '/applicant'
+  APPLICANTS: '/applicant',
+  APPLICANT_DETAIL: (id: string) => `/applicant/${encodeURIComponent(id)}`
 } as const;
 
 export const WORKSPACE_ROUTE_PREFIXES: readonly string[] = [

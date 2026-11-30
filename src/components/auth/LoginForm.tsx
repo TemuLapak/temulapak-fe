@@ -66,7 +66,7 @@ export function LoginForm() {
         redirectParam.startsWith('/') &&
         !redirectParam.startsWith('//')
           ? redirectParam
-          : APP_ROUTES.PROFILE;
+          : APP_ROUTES.DASHBOARD;
 
       router.push(safeTarget);
       router.refresh();

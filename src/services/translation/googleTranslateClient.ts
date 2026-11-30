@@ -20,6 +20,8 @@ export interface GoogleTranslationResult {
   source: Extract<TranslationProviderSource, 'google-cloud-v2' | 'google-gtx'>;
 }
 
+const MYMEMORY_API_URL = 'https://api.mymemory.translated.net/get';
+
 function chunkArray<T>(items: T[], chunkSize: number): T[][] {
   const chunks: T[][] = [];
   for (let i = 0; i < items.length; i += chunkSize) {
@@ -77,54 +79,56 @@ async function requestCloudV2Translation(
   return translatedResults;
 }
 
-async function translateSingleWithGtx(
+async function translateSingleWithMyMemory(
   text: string,
   targetLang: SupportedLocale,
   sourceLang: SupportedLocale
 ): Promise<string> {
-  if (!text.trim()) {
+  const trimmed = text.trim();
+  if (!trimmed) {
     return text;
   }
 
-  const params = new URLSearchParams({
-    client: GOOGLE_TRANSLATE_CONFIG.GTX_CLIENT,
-    sl: sourceLang,
-    tl: targetLang,
-    dt: 't',
-    q: text,
-  });
+  try {
+    const params = new URLSearchParams({
+      q: trimmed,
+      langpair: `${sourceLang}|${targetLang}`,
+      de: 'temulapak.app@gmail.com',
+    });
 
-  const response = await fetch(
-    `${GOOGLE_TRANSLATE_CONFIG.GTX_API_URL}?${params.toString()}`,
-    {
+    const response = await fetch(`${MYMEMORY_API_URL}?${params.toString()}`, {
       method: 'GET',
       cache: 'no-store',
+    });
+
+    if (!response.ok) {
+      return text;
     }
-  );
 
-  if (!response.ok) {
-    throw new Error(`Google GTX responded with status ${response.status}`);
+    const data = (await response.json()) as {
+      responseStatus?: number;
+      responseData?: { translatedText?: string };
+    };
+
+    if (data.responseStatus !== 200 || !data.responseData?.translatedText) {
+      return text;
+    }
+
+    return data.responseData.translatedText;
+  } catch {
+    return text;
   }
-
-  const data = (await response.json()) as unknown;
-  if (!Array.isArray(data) || !Array.isArray(data[0])) {
-    throw new Error('Unexpected response format from Google GTX');
-  }
-
-  return data[0]
-    .map((segment: unknown) =>
-      Array.isArray(segment) && typeof segment[0] === 'string' ? segment[0] : ''
-    )
-    .join('');
 }
 
-async function requestGtxTranslation(
+async function requestFreeTranslation(
   texts: string[],
   targetLang: SupportedLocale,
   sourceLang: SupportedLocale
 ): Promise<string[]> {
   return Promise.all(
-    texts.map((text) => translateSingleWithGtx(text, targetLang, sourceLang))
+    texts.map((text) =>
+      translateSingleWithMyMemory(text, targetLang, sourceLang)
+    )
   );
 }
 
@@ -133,23 +137,29 @@ export async function requestGoogleTranslation(
   targetLang: SupportedLocale,
   sourceLang: SupportedLocale
 ): Promise<GoogleTranslationResult> {
-  const apiKey = process.env.GOOGLE_TRANSLATE_API_KEY?.trim();
+  if (texts.length === 0 || sourceLang === targetLang) {
+    return { translations: [...texts], source: 'google-gtx' };
+  }
 
-  if (apiKey) {
+  const rawKey = process.env.GOOGLE_TRANSLATE_API_KEY?.trim() ?? '';
+  const hasValidKey =
+    rawKey.length > 0 && rawKey !== 'your_google_cloud_translation_api_key';
+
+  if (hasValidKey) {
     try {
       const translations = await requestCloudV2Translation(
         texts,
         targetLang,
         sourceLang,
-        apiKey
+        rawKey
       );
       return { translations, source: 'google-cloud-v2' };
     } catch (cloudError) {
-      console.warn('[Translate Cloud V2 Fallback to GTX]:', cloudError);
+      console.warn('[Translate Cloud V2 Fallback]:', cloudError);
     }
   }
 
-  const translations = await requestGtxTranslation(
+  const translations = await requestFreeTranslation(
     texts,
     targetLang,
     sourceLang

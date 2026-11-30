@@ -15,7 +15,7 @@ export const HERO_CONTENT: HeroContent = {
   subtitleBold: 'Tempat UMKM dan penyelenggara bazar saling bertemu',
   description:
     'Ceritakan usahamu sekali saja. Sisanya kami bantu carikan event yang cocok dengan produk, kota, dan tema yang kamu bawa.',
-  primaryCta: { label: 'Cari Event', href: APP_ROUTES.EVENT_SECTION },
+  primaryCta: { label: 'Cari Event', href: APP_ROUTES.LOGIN },
   secondaryCta: { label: 'Cari UMKM', href: APP_ROUTES.EO_SECTION },
   tickerHeader: 'Rekomendasi untukmu',
   tickerFooter: 'TemuLapak · Toko digital UMKM',
@@ -64,7 +64,7 @@ export const BAZAAR_SHOWCASE_CONTENT = {
   headingAccent: 'Event yang',
   headingMain: 'cocok untukmu',
   ctaLabel: 'Mulai Jelajah',
-  ctaHref: APP_ROUTES.EVENTS,
+  ctaHref: APP_ROUTES.LOGIN,
 } as const;
 
 export const BAZAAR_ACCORDION_ITEMS: AccordionFeatureItem[] = [
@@ -98,7 +98,7 @@ export const EO_SECTION_CONTENT = {
   description:
     'Punya bazar atau pameran? Pasang detailnya, lihat siapa saja yang tertarik, dan pilih UMKM yang membuat acaramu makin hidup.',
   ctaLabel: 'Pasang Event',
-  ctaHref: APP_ROUTES.HOST_EVENT,
+  ctaHref: APP_ROUTES.LOGIN,
 } as const;
 
 export const EO_STEPS: EoStepItem[] = [

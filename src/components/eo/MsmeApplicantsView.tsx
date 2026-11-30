@@ -10,6 +10,7 @@ import {
 import type { EventItem } from '@/types/event';
 import type { Registration, RegistrationStatus } from '@/types/registration';
 import { formatDate } from '@/lib/format';
+import { APP_ROUTES } from '@/constants/routes';
 
 type ApplicantFilterTab = 'all' | 'approved' | 'paid' | 'rejected';
 
@@ -54,7 +55,7 @@ interface MsmeApplicantsViewProps {
 }
 
 export function MsmeApplicantsView({
-  detailHrefBuilder = (id) => `/eo/applicants/${id}`,
+  detailHrefBuilder = (id) => APP_ROUTES.APPLICANT_DETAIL(id),
 }: MsmeApplicantsViewProps) {
   const [events, setEvents] = useState<EventItem[]>([]);
   const [selectedEventId, setSelectedEventId] = useState<string>('');
