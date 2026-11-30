@@ -11,10 +11,10 @@ export interface NotFoundWatermarkItem {
 }
 
 export const NOT_FOUND_CONTENT = {
-  title: '404 — Lapak Kosong',
+  title: '404 — Booth Not Found',
   description:
-    'Halaman yang kamu cari tidak ditemukan atau sudah dipindahkan.',
-  ctaLabel: 'Kembali ke Beranda',
+    'The page you are looking for could not be found or may have moved.',
+  ctaLabel: 'Back to Home',
   ctaHref: APP_ROUTES.HOME,
 } as const;
 

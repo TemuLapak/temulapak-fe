@@ -36,7 +36,7 @@ export default function RegistrationAgreementPage() {
       } catch (err) {
         if (active) {
           setErrorMsg(
-            err instanceof Error ? err.message : "Gagal memuat perjanjian MoU."
+            err instanceof Error ? err.message : "Failed to load the MoU agreement."
           );
         }
       } finally {
@@ -51,11 +51,11 @@ export default function RegistrationAgreementPage() {
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!agreed) {
-      setErrorMsg("Centang persetujuan perjanjian MoU terlebih dahulu.");
+      setErrorMsg("Please agree to the MoU terms before continuing.");
       return;
     }
     if (!signatoryName.trim()) {
-      setErrorMsg("Masukkan nama penanggung jawab usaha.");
+      setErrorMsg("Enter the name of the person responsible for the business.");
       return;
     }
 
@@ -68,7 +68,7 @@ export default function RegistrationAgreementPage() {
       });
       setSignedSuccess(true);
     } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : "Gagal menyimpan MoU.");
+      setErrorMsg(err instanceof Error ? err.message : "Failed to save the MoU.");
     } finally {
       setSubmitting(false);
     }
@@ -81,23 +81,23 @@ export default function RegistrationAgreementPage() {
         className="inline-flex items-center gap-2 rounded-xl border-2 border-[#1F2937] bg-white px-3.5 py-2 text-sm font-bold text-[#1F2937] no-underline hover:bg-[#FFEDD5]"
       >
         <ArrowLeft size={16} />
-        Kembali ke Pendaftaran Saya
+        Back to My Applications
       </Link>
 
       <div>
         <h1 className="m-0 text-3xl font-extrabold text-[#1F2937]">
-          Perjanjian MoU Vendor
+          Vendor MoU Agreement
         </h1>
         <p className="mt-1 text-sm text-[#4B5563]">
           {registration
-            ? `${registration.eventName} · ID Pendaftaran #${registration.id}`
-            : `ID Pendaftaran #${id}`}
+            ? `${registration.eventName} · Application ID #${registration.id}`
+            : `Application ID #${id}`}
         </p>
       </div>
 
       {loading && (
         <div className={ui.card}>
-          <p className="m-0 text-sm text-[#4B5563]">Memuat dokumen MoU...</p>
+          <p className="m-0 text-sm text-[#4B5563]">Loading MoU document...</p>
         </div>
       )}
 
@@ -113,21 +113,20 @@ export default function RegistrationAgreementPage() {
             <CheckCircle2 size={22} />
           </div>
           <h2 className="mt-0 text-xl font-extrabold text-[#1F2937]">
-            MoU Berhasil Disetujui
+            MoU Approved Successfully
           </h2>
           <p className="mt-1 text-sm text-[#4B5563]">
-            Persetujuan perjanjian telah tercatat di database. Kamu dapat
-            melanjutkan ke tahap pembayaran.
+            Your agreement has been recorded. You can continue to payment.
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
             <Link
               href={`/my-registrations/${id}/payment`}
               className={btn("primary")}
             >
-              Lanjut ke Pembayaran
+              Continue to Payment
             </Link>
             <Link href="/my-registrations" className={btn("outline")}>
-              Kembali ke Daftar
+              Back to Applications
             </Link>
           </div>
         </div>
@@ -137,30 +136,31 @@ export default function RegistrationAgreementPage() {
         <form onSubmit={handleSubmit} className={`${ui.card} space-y-5`}>
           <div className="max-h-64 overflow-y-auto rounded-2xl border border-[#E5E7EB] bg-[#FFFDF9] p-4 text-sm leading-relaxed text-[#374151]">
             <p className="mt-0 font-bold text-[#1F2937]">
-              Ketentuan Kerja Sama & Penggunaan Lapak
+              Booth Use and Cooperation Terms
             </p>
             <p>
-              1. UMKM peserta wajib menjaga kebersihan area lapak dan mematuhi
-              jadwal operasional event yang ditetapkan penyelenggara (EO).
+              1. Participating MSMEs must keep their booth area clean and follow
+              the event operating hours set by the organizer.
             </p>
             <p>
-              2. Kuota lapak berlaku setelah pendaftaran disetujui EO, MoU
-              disetujui, dan pembayaran terkonfirmasi di sistem.
+              2. Booth reservations are confirmed after the organizer approves
+              the application, the MoU is signed, and payment is confirmed in
+              the system.
             </p>
             <p className="mb-0">
-              3. Pembatalan dan pengembalian dana mengikuti kebijakan refund &
-              MoU yang berlaku di platform TemuLapak.
+              3. Cancellations and refunds are subject to the refund and MoU
+              policies on the TemuLapak platform.
             </p>
           </div>
 
           <div>
             <label className={ui.label}>
-              Nama penanggung jawab / penandatangan
+              Name of responsible party / signatory
               <input
                 type="text"
                 value={signatoryName}
                 onChange={(e) => setSignatoryName(e.target.value)}
-                placeholder="Nama lengkap pemilik usaha"
+                placeholder="Business owner's full name"
                 className={ui.field}
               />
             </label>
@@ -174,8 +174,7 @@ export default function RegistrationAgreementPage() {
               className="size-5"
             />
             <span>
-              Saya telah membaca dan menyetujui seluruh isi perjanjian MoU
-              event ini.
+              I have read and agree to all terms of this event&apos;s MoU.
             </span>
           </label>
 
@@ -185,10 +184,10 @@ export default function RegistrationAgreementPage() {
               disabled={submitting}
               className={btn("primary")}
             >
-              {submitting ? "Menyimpan..." : "Setujui & Tandatangani MoU"}
+              {submitting ? "Saving..." : "Agree & Sign MoU"}
             </button>
             <Link href="/my-registrations" className={btn("outline")}>
-              Batal
+              Cancel
             </Link>
           </div>
         </form>

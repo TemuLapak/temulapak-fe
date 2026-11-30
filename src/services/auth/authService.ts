@@ -45,7 +45,7 @@ interface ApiEnvelope<T> {
 function getApiBaseUrl(): string {
   const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL?.trim();
   if (!baseUrl) {
-    throw new Error('NEXT_PUBLIC_API_BASE_URL belum dikonfigurasi pada environment');
+    throw new Error('NEXT_PUBLIC_API_BASE_URL is not configured in the environment.');
   }
   return baseUrl.replace(/\/+$/, '');
 }
@@ -99,7 +99,7 @@ async function requestAuthApi<T>(
   const json = (await response.json().catch(() => ({}))) as ApiEnvelope<T> & T;
 
   if (!response.ok || json.success === false) {
-    throw new Error(json.message || 'Permintaan autentikasi gagal');
+    throw new Error(json.message || 'Authentication request failed.');
   }
 
   const payload =
@@ -163,7 +163,7 @@ export async function fetchGoogleAuthUrl(
   );
 
   if (!result?.url) {
-    throw new Error('Server tidak mengembalikan URL autentikasi Google');
+    throw new Error('The server did not return a Google authentication URL.');
   }
 
   return result.url;

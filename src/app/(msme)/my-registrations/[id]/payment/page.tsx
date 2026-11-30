@@ -46,7 +46,7 @@ export default function RegistrationPaymentPage() {
           setErrorMsg(
             err instanceof Error
               ? err.message
-              : "Gagal memuat rincian pembayaran."
+              : "Failed to load payment details."
           );
         }
       } finally {
@@ -66,7 +66,7 @@ export default function RegistrationPaymentPage() {
       setPaidSuccess(true);
     } catch (err) {
       setErrorMsg(
-        err instanceof Error ? err.message : "Gagal memproses pembayaran."
+        err instanceof Error ? err.message : "Failed to process payment."
       );
     } finally {
       setIsPaying(false);
@@ -78,7 +78,7 @@ export default function RegistrationPaymentPage() {
 
   const lines: PaymentLine[] = [
     {
-      label: `Sewa lapak (${boothCount} × ${registration?.eventName ?? "Event"})`,
+      label: `Booth rental (${boothCount} × ${registration?.eventName ?? "Event"})`,
       amount: boothFee * boothCount,
     },
   ];
@@ -87,19 +87,19 @@ export default function RegistrationPaymentPage() {
     <div className="mx-auto max-w-5xl space-y-6">
       <Link href="/my-registrations" className={btn("outline", true)}>
         <ArrowLeft size={16} className="mr-2" />
-        Kembali ke Pendaftaran Saya
+        Back to My Applications
       </Link>
 
       <div>
-        <h1 className="m-0 text-3xl font-extrabold">Pembayaran Lapak</h1>
+        <h1 className="m-0 text-3xl font-extrabold">Booth Payment</h1>
         <p className="mt-1 text-sm text-gray-600">
           {registration
             ? `${registration.eventName} · ${registration.businessName}`
-            : `ID Pendaftaran #${id}`}
+            : `Application ID #${id}`}
         </p>
       </div>
 
-      {loading && <div className={ui.card}>Memuat rincian pembayaran...</div>}
+      {loading && <div className={ui.card}>Loading payment details...</div>}
 
       {errorMsg && (
         <div className={ui.card}>
@@ -113,21 +113,21 @@ export default function RegistrationPaymentPage() {
             <CheckCircle2 size={22} />
           </div>
           <h2 className="mt-0 text-2xl font-extrabold">
-            Pembayaran Berhasil Tercatat
+            Payment Recorded Successfully
           </h2>
           <p className="mt-1 text-sm text-gray-600">
-            Pembayaran untuk <strong>{registration?.eventName}</strong> sudah
-            diproses dan tersimpan di database.
+            Payment for <strong>{registration?.eventName}</strong> has been
+            processed and recorded.
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
             <Link href="/my-registrations" className={btn("primary")}>
-              Kembali ke Pendaftaran Saya
+              Back to My Applications
             </Link>
             <Link
               href={`/my-registrations/${id}/agreement`}
               className={btn("outline")}
             >
-              Lihat MoU
+              View MoU
             </Link>
           </div>
         </div>

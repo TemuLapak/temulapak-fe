@@ -11,7 +11,7 @@ import { ui } from "@/components/registration/classes";
 type FilterTab = "ALL" | RegistrationStatus;
 
 const TABS: { key: FilterTab; label: string }[] = [
-  { key: "ALL", label: "Semua" },
+  { key: "ALL", label: "All" },
   { key: "pending", label: STATUS_META.pending.label },
   { key: "approved", label: STATUS_META.approved.label },
   { key: "paid", label: STATUS_META.paid.label },
@@ -35,7 +35,7 @@ export default function MyRegistrationsPage() {
       } catch (err) {
         if (active) {
           setErrorMsg(
-            err instanceof Error ? err.message : "Gagal memuat data pendaftaran."
+            err instanceof Error ? err.message : "Failed to load applications."
           );
         }
       } finally {
@@ -56,10 +56,10 @@ export default function MyRegistrationsPage() {
     <div className="mx-auto max-w-6xl space-y-6">
       <div>
         <h1 className="m-0 text-3xl font-extrabold text-[#1F2937]">
-          Pendaftaran Saya
+          My Applications
         </h1>
         <p className="mt-1 text-sm text-[#4B5563]">
-          Pantau status setiap event yang kamu daftar.
+          Track the status of every event you apply to.
         </p>
       </div>
 
@@ -86,7 +86,7 @@ export default function MyRegistrationsPage() {
       {loading && (
         <div className={ui.card}>
           <p className="m-0 text-sm font-semibold text-[#4B5563]">
-            Memuat data pendaftaran dari database...
+            Loading your applications...
           </p>
         </div>
       )}
@@ -103,10 +103,10 @@ export default function MyRegistrationsPage() {
             <thead>
               <tr className="border-b border-[#E5E7EB] text-xs font-bold text-[#6B7280]">
                 <th className="px-6 py-4">Event</th>
-                <th className="px-4 py-4">Tanggal</th>
-                <th className="px-4 py-4">Lapak</th>
+                <th className="px-4 py-4">Date</th>
+                <th className="px-4 py-4">Booths</th>
                 <th className="px-4 py-4">Status</th>
-                <th className="px-6 py-4 text-right">Aksi</th>
+                <th className="px-6 py-4 text-right">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#F3F4F6]">
@@ -116,7 +116,7 @@ export default function MyRegistrationsPage() {
                     colSpan={5}
                     className="px-6 py-8 text-center text-sm text-[#6B7280]"
                   >
-                    Belum ada pendaftaran untuk filter ini.
+                    No applications match this filter.
                   </td>
                 </tr>
               ) : (
@@ -146,7 +146,7 @@ export default function MyRegistrationsPage() {
                             href={`/my-registrations/${item.id}/payment`}
                             className="inline-flex rounded-full bg-[#F97316] px-4 py-1.5 text-xs font-bold text-[#1F2937] no-underline hover:bg-[#FB923C]"
                           >
-                            Bayar Sekarang
+                            Pay Now
                           </Link>
                         )}
                         {item.status === "paid" && (
@@ -154,7 +154,7 @@ export default function MyRegistrationsPage() {
                             href={`/my-registrations/${item.id}/agreement`}
                             className="inline-flex rounded-full border border-[#0F766E] px-4 py-1.5 text-xs font-bold text-[#0F766E] no-underline hover:bg-[#CCFBF1]/40"
                           >
-                            Lihat MoU
+                            View MoU
                           </Link>
                         )}
                         {item.status === "pending" && (
@@ -162,7 +162,7 @@ export default function MyRegistrationsPage() {
                             href={`/my-registrations/${item.id}`}
                             className="inline-flex rounded-full border border-[#0F766E] px-4 py-1.5 text-xs font-bold text-[#0F766E] no-underline hover:bg-[#CCFBF1]/40"
                           >
-                            Lihat Detail
+                            View Details
                           </Link>
                         )}
                         {item.status === "rejected" && (
@@ -170,7 +170,7 @@ export default function MyRegistrationsPage() {
                             href={`/my-registrations/${item.id}`}
                             className="inline-flex rounded-full border border-[#0F766E] px-4 py-1.5 text-xs font-bold text-[#0F766E] no-underline hover:bg-[#CCFBF1]/40"
                           >
-                            Lihat Alasan
+                            View Reason
                           </Link>
                         )}
                       </td>

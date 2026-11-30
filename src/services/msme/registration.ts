@@ -322,11 +322,11 @@ export async function fetchEvents(): Promise<EventSummary[]> {
   });
 
   if (res.status === 401) {
-    throw new Error("Sesi login berakhir atau belum login. Silakan login kembali.");
+    throw new Error("Your session has expired or you are not signed in. Please sign in again.");
   }
 
   if (!res.ok) {
-    throw new Error(`Gagal memuat event (status ${res.status})`);
+    throw new Error(`Failed to load events (status ${res.status}).`);
   }
 
   const json = await res.json();
@@ -388,13 +388,13 @@ export async function createRegistration(
   }
 
   if (res.status === 401) {
-    throw new Error("Sesi login berakhir atau belum login. Silakan login kembali.");
+    throw new Error("Your session has expired or you are not signed in. Please sign in again.");
   }
 
   const data = await res.json().catch(() => null);
   if (!res.ok) {
     throw new Error(
-      data?.message || `Gagal mengirim pendaftaran (status ${res.status})`
+      data?.message || `Failed to submit application (status ${res.status}).`
     );
   }
 
@@ -404,7 +404,7 @@ export async function createRegistration(
 export async function fetchMyRegistrations(): Promise<Registration[]> {
   const msmeId = await resolveMsmeId();
   if (!msmeId) {
-    throw new Error("Sesi login berakhir atau belum login. Silakan login kembali.");
+    throw new Error("Your session has expired or you are not signed in. Please sign in again.");
   }
 
   const res = await authorizedFetch(
@@ -419,7 +419,7 @@ export async function fetchMyRegistrations(): Promise<Registration[]> {
   );
 
   if (res.status === 401) {
-    throw new Error("Sesi login berakhir atau belum login. Silakan login kembali.");
+    throw new Error("Your session has expired or you are not signed in. Please sign in again.");
   }
 
   if (res.status === 404) {
@@ -427,7 +427,7 @@ export async function fetchMyRegistrations(): Promise<Registration[]> {
   }
 
   if (!res.ok) {
-    throw new Error(`Gagal memuat pendaftaran (status ${res.status})`);
+    throw new Error(`Failed to load applications (status ${res.status}).`);
   }
 
   const json = await res.json();
@@ -453,11 +453,11 @@ export async function fetchRegistrationById(id: string): Promise<Registration> {
   );
 
   if (res.status === 401) {
-    throw new Error("Sesi login berakhir atau belum login. Silakan login kembali.");
+    throw new Error("Your session has expired or you are not signed in. Please sign in again.");
   }
 
   if (!res.ok) {
-    throw new Error(`Gagal memuat detail pendaftaran (status ${res.status})`);
+    throw new Error(`Failed to load application details (status ${res.status}).`);
   }
 
   const json = await res.json();
@@ -480,13 +480,13 @@ export async function signAgreement(
   );
 
   if (res.status === 401) {
-    throw new Error("Sesi login berakhir atau belum login. Silakan login kembali.");
+    throw new Error("Your session has expired or you are not signed in. Please sign in again.");
   }
 
   const data = await res.json().catch(() => null);
   if (!res.ok) {
     throw new Error(
-      data?.message || `Gagal menyimpan perjanjian MoU (status ${res.status})`
+      data?.message || `Failed to save the MoU agreement (status ${res.status}).`
     );
   }
   return data;
@@ -508,13 +508,13 @@ export async function submitPayment(
   );
 
   if (res.status === 401) {
-    throw new Error("Sesi login berakhir atau belum login. Silakan login kembali.");
+    throw new Error("Your session has expired or you are not signed in. Please sign in again.");
   }
 
   const data = await res.json().catch(() => null);
   if (!res.ok) {
     throw new Error(
-      data?.message || `Gagal memproses pembayaran (status ${res.status})`
+      data?.message || `Failed to process payment (status ${res.status}).`
     );
   }
   return data;

@@ -19,11 +19,11 @@ export async function generateMetadata({
 }: EventDetailPageProps): Promise<Metadata> {
   const { slug } = await params;
   const event = await getEventBySlug(slug);
-  if (!event) return { title: 'Event Tidak Ditemukan' };
+  if (!event) return { title: 'Event Not Found' };
 
   return {
     title: `${event.title} (${event.city})`,
-    description: `Bazar ${event.theme} di ${event.city} pada ${event.dateLabel}. Booth mulai ${event.boothPriceFormatted}.`,
+    description: `${event.theme} bazaar in ${event.city} on ${event.dateLabel}. Booths from ${event.boothPriceFormatted}.`,
   };
 }
 
@@ -44,13 +44,13 @@ export default async function EventDetailPage({
           <Chip>{event.theme}</Chip>
           <h1 className="text-3xl font-extrabold mt-3 mb-2">{event.title}</h1>
           <p className="text-[#4B5563] mb-6">
-            {event.city} · {event.dateLabel} · Sisa {event.remainingQuota} booth
+            {event.city} · {event.dateLabel} · {event.remainingQuota} booths remaining
           </p>
           <p className="text-xl font-extrabold text-[#0F766E] mb-6">
-            Biaya Booth: {event.boothPriceFormatted}
+            Booth Fee: {event.boothPriceFormatted}
           </p>
           <ActionButton href={APP_ROUTES.HOME} variant="teal">
-            Kembali ke Beranda
+            Back to Home
           </ActionButton>
         </div>
       </div>

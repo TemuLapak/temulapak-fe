@@ -9,19 +9,19 @@ import type { RegistrationFormValues } from "@/types/registration";
 import { btn, ui } from "./classes";
 
 const schema = z.object({
-  businessName: z.string().min(2, "Nama usaha minimal 2 karakter"),
-  category: z.string().min(1, "Pilih kategori produk"),
-  description: z.string().min(10, "Jelaskan produkmu minimal 10 karakter"),
+  businessName: z.string().min(2, "Business name must be at least 2 characters."),
+  category: z.string().min(1, "Select a product category."),
+  description: z.string().min(10, "Describe your product in at least 10 characters."),
   boothCount: z
-    .number({ message: "Isi jumlah lapak" })
+    .number({ message: "Enter the number of booths." })
     .int()
-    .min(1, "Minimal 1 lapak")
-    .max(10, "Maksimal 10 lapak"),
+    .min(1, "At least 1 booth is required.")
+    .max(10, "You can apply for up to 10 booths."),
   phone: z
     .string()
-    .regex(/^(\+62|62|0)8[\d\s-]{7,14}$/, "Nomor WhatsApp tidak valid"),
+    .regex(/^(\+62|62|0)8[\d\s-]{7,14}$/, "Enter a valid WhatsApp number."),
   documents: z.custom<FileList>().optional(),
-  agree: z.boolean().refine((v) => v, "Setujui syarat dan ketentuan dulu"),
+  agree: z.boolean().refine((v) => v, "Please agree to the event terms and conditions."),
 });
 
 interface Props {
@@ -48,11 +48,11 @@ export function RegistrationForm({
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className={ui.card}>
-      <h2 className="mb-4 mt-0 text-xl font-extrabold">Data Usaha</h2>
+      <h2 className="mb-4 mt-0 text-xl font-extrabold">Business Details</h2>
 
       <div className="mb-4">
         <label className={ui.label}>
-          Nama usaha
+          Business name
           <input className={ui.field} {...register("businessName")} />
         </label>
         {errors.businessName && (
@@ -62,9 +62,9 @@ export function RegistrationForm({
 
       <div className="mb-4">
         <label className={ui.label}>
-          Kategori produk
+          Product category
           <select className={ui.field} {...register("category")}>
-            <option value="">Pilih kategori</option>
+            <option value="">Select a category</option>
             {MSME_CATEGORIES.map((c) => (
               <option key={c.value} value={c.value}>
                 {c.label}
@@ -79,7 +79,7 @@ export function RegistrationForm({
 
       <div className="mb-4">
         <label className={ui.label}>
-          Deskripsi produk
+          Product description
           <textarea rows={4} className={ui.field} {...register("description")} />
         </label>
         {errors.description && (
@@ -90,7 +90,7 @@ export function RegistrationForm({
       <div className="mb-4 grid gap-4 sm:grid-cols-2">
         <div>
           <label className={ui.label}>
-            Jumlah lapak
+            Number of booths
             <input
               type="number"
               min={1}
@@ -104,7 +104,7 @@ export function RegistrationForm({
         </div>
         <div>
           <label className={ui.label}>
-            Nomor WhatsApp
+            WhatsApp number
             <input type="tel" className={ui.field} {...register("phone")} />
           </label>
           {errors.phone && <p className={ui.error}>{errors.phone.message}</p>}
@@ -112,7 +112,7 @@ export function RegistrationForm({
       </div>
 
       <label className={`${ui.label} mb-4`}>
-        Dokumen pendukung (NIB / foto produk)
+        Supporting documents (business license / product photos)
         <input
           type="file"
           multiple
@@ -124,22 +124,22 @@ export function RegistrationForm({
       <div className="mb-5">
         <label className="flex items-center gap-2.5 text-sm font-normal">
           <input type="checkbox" className="size-5" {...register("agree")} />
-          Saya setuju dengan syarat dan ketentuan event.
+          I agree to the event terms and conditions.
         </label>
         {errors.agree && <p className={ui.error}>{errors.agree.message}</p>}
       </div>
 
       <div className="flex flex-wrap gap-3">
         <button type="submit" disabled={isSubmitting} className={btn("primary")}>
-          {isSubmitting ? "Mengirim..." : "Kirim pendaftaran"}
+          {isSubmitting ? "Submitting..." : "Submit application"}
         </button>
         {onCancel ? (
           <button type="button" onClick={onCancel} className={btn("outline")}>
-            Batal
+            Cancel
           </button>
         ) : (
           <Link href={cancelHref} className={btn("outline")}>
-            Batal
+            Cancel
           </Link>
         )}
       </div>

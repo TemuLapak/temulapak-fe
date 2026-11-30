@@ -16,9 +16,9 @@ export function PaymentSummary({ lines, onPay, isPaying, expiresLabel }: Props) 
   return (
     <aside className={ui.card}>
       <span className="inline-block rounded-full bg-[#FFEDD5] px-3 py-0.5 text-[13px] font-bold text-[#7C2D12]">
-        Menunggu pembayaran
+        Awaiting payment
       </span>
-      <h2 className="mb-3 mt-2.5 text-xl font-extrabold">Ringkasan</h2>
+      <h2 className="mb-3 mt-2.5 text-xl font-extrabold">Summary</h2>
       {lines.map((l) => (
         <div key={l.label} className="flex justify-between gap-3 py-2">
           <span>{l.label}</span>
@@ -31,7 +31,7 @@ export function PaymentSummary({ lines, onPay, isPaying, expiresLabel }: Props) 
         <span>{formatRupiah(total)}</span>
       </div>
       <button onClick={onPay} disabled={isPaying} className={`${btn("primary")} mt-4 w-full`}>
-        {isPaying ? "Memproses..." : "Bayar sekarang"}
+        {isPaying ? "Processing..." : "Pay now"}
       </button>
       {expiresLabel && <p className="mb-0 mt-3 text-sm text-gray-600">{expiresLabel}</p>}
     </aside>

@@ -12,7 +12,7 @@ function getApiBaseUrl(): string {
   const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL?.trim();
   if (!baseUrl) {
     throw new ApiRequestError(
-      'Konfigurasi NEXT_PUBLIC_API_BASE_URL belum diatur pada environment.',
+      'NEXT_PUBLIC_API_BASE_URL is not configured in the environment.',
       500
     );
   }
@@ -44,7 +44,7 @@ export async function postJson<TResponse, TBody extends object>(
       parsed = JSON.parse(rawText) as Record<string, unknown>;
     } catch {
       throw new ApiRequestError(
-        'Respons server tidak valid.',
+        'The server returned an invalid response.',
         response.status
       );
     }
@@ -54,7 +54,7 @@ export async function postJson<TResponse, TBody extends object>(
     const errorMessage =
       typeof parsed.message === 'string'
         ? parsed.message
-        : `Permintaan gagal dengan status ${response.status}`;
+        : `Request failed with status ${response.status}.`;
     throw new ApiRequestError(errorMessage, response.status);
   }
 

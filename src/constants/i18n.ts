@@ -1,8 +1,8 @@
 import { LocaleOption, SupportedLocale } from '@/types/i18n';
 
-export const DEFAULT_LOCALE: SupportedLocale = 'id';
+export const DEFAULT_LOCALE: SupportedLocale = 'en';
 
-export const LOCALE_STORAGE_KEY = 'temulapak_locale';
+export const LOCALE_STORAGE_KEY = 'temulapak_locale_v2';
 
 export const INTERNAL_TRANSLATE_ENDPOINT = '/api/translate';
 
@@ -10,8 +10,8 @@ export const SUPPORTED_LOCALES: readonly LocaleOption[] = [
   {
     code: 'id',
     shortLabel: 'ID',
-    fullLabel: 'Bahasa Indonesia',
-    ariaLabel: 'Ubah bahasa ke Bahasa Indonesia',
+    fullLabel: 'Indonesian',
+    ariaLabel: 'Switch language to Indonesian',
   },
   {
     code: 'en',
@@ -24,106 +24,78 @@ export const SUPPORTED_LOCALES: readonly LocaleOption[] = [
 export const UI_TERM_OVERRIDES: Partial<
   Record<SupportedLocale, Record<string, string>>
 > = {
-  en: {
-    // Navbar & Footer
-    'Beranda': 'Home',
-    'Jelajah Event': 'Explore Events',
-    'Pasang Event': 'Host an Event',
-    'Keamanan': 'Trust & Safety',
-    'Masuk': 'Sign In',
-    'Dashboard': 'Dashboard',
-    'Keluar': 'Sign Out',
-    'Ubah bahasa ke Bahasa Indonesia': 'Switch language to Indonesian',
-    'Switch language to English': 'Switch language to English',
-    'Syarat & Kebijakan': 'Terms & Policies',
-    'Privasi': 'Privacy',
-    'Kontak': 'Contact',
-
-    // Hero Section
-    'Temukan Lapak,': 'Find Your Booth,',
-    'Temui Panggungnya!': 'Meet Your Stage!',
-    'Tempat UMKM dan penyelenggara bazar saling bertemu':
-      'Where MSMEs and bazaar organizers connect',
-    'Ceritakan usahamu sekali saja. Sisanya kami bantu carikan event yang cocok dengan produk, kota, dan tema yang kamu bawa.':
-      'Tell us about your business once. We will help match you with events that fit your products, city, and theme.',
-    'Cari Event': 'Find Events',
-    'Cari UMKM': 'Find MSMEs',
-    'Rekomendasi untukmu': 'Recommended for you',
-    'TemuLapak · Toko digital UMKM': 'TemuLapak · Digital storefront for MSMEs',
-
-    // Bazaar Showcase & Accordion
-    'Event yang': 'Events that',
-    'cocok untukmu': 'fit you best',
-    'Mulai Jelajah': 'Start Exploring',
-    'Jelajahi event': 'Explore events',
-    'Telusuri bazar di berbagai kota, lengkap dengan jadwal, tema, dan harga booth.':
-      'Browse bazaars across cities, complete with schedules, themes, and booth pricing.',
-    'Saring sesuai kebutuhan': 'Filter by your needs',
-    'Pilih kota, tanggal, atau tema, lalu lihat hanya acara yang relevan buat dagangan kamu.':
-      'Select city, dates, or theme to view only events relevant to your products.',
-    'Pantau pendaftaran': 'Track registrations',
-    'Menunggu persetujuan, siap bayar, sampai lunas: semua status terlihat di satu layar.':
-      'Pending approval, ready to pay, to paid: track every status on a single screen.',
-
-    // EO Section & Steps
-    'Isi booth': 'Fill your booths',
-    'dengan UMKM terbaik': 'with the best MSMEs',
-    'Punya bazar atau pameran? Pasang detailnya, lihat siapa saja yang tertarik, dan pilih UMKM yang membuat acaramu makin hidup.':
-      'Hosting a bazaar or exhibition? List the details, review interested vendors, and pick MSMEs that bring your event to life.',
-    'Buat event': 'Create event',
-    'Isi tanggal, lokasi, harga, dan jumlah booth, lalu unggah banner acaramu.':
-      'Enter dates, venue, pricing, and booth quota, then upload your event banner.',
-    'Pilih UMKM': 'Select MSMEs',
-    'Lihat profil dan produk pendaftar, lalu setujui yang paling pas dengan tema acara.':
-      'Review applicant profiles and products, then approve the best fit for your event theme.',
-    'Cek pembayaran': 'Track payments',
-    'Pantau siapa saja yang sudah melunasi booth tanpa rekap manual.':
-      'Monitor who has completed booth payments without manual spreadsheets.',
-
-    // Trust Section & Bottom CTA
-    'Serius soal': 'Serious about',
-    'kepercayaan': 'trust',
-    'Profil terverifikasi': 'Verified profiles',
-    'Admin memeriksa identitas UMKM dan EO sebelum badge terverifikasi dipasang.':
-      'Admins verify MSME and EO identities before granting a verified badge.',
-    'Bayar jelas, refund jelas': 'Clear payments, clear refunds',
-    'Nominal, tenggat, dan aturan pengembalian dana tertulis sejak awal.':
-      'Amounts, deadlines, and refund rules are clearly stated upfront.',
-    'Kesepakatan tertulis': 'Written agreements',
-    'MoU melindungi UMKM sekaligus penyelenggara acara.':
-      'An MoU protects both MSMEs and event organizers.',
-    'Lapakmu siap buka hari ini': 'Your booth is ready to open today',
-    'Daftar gratis, lengkapi profil, dan biarkan event yang tepat menghampiri.':
-      'Sign up for free, complete your profile, and let the right events find you.',
-
-    // Event Card & Themes
-    'Kuliner': 'Culinary',
-    'Kriya': 'Craft',
-    'Tersisa': 'Remaining',
-    'booth': 'booths',
-
-    // Auth Pages
-    'ke Lapakmu': 'to Your Booth',
-    'Daftar': 'Register',
-    'Akun Baru': 'New Account',
-    'Mulai Perjalanan Bazarmu': 'Start Your Bazaar Journey',
-    'Daftar Sebagai': 'Register As',
-    'UMKM / Tenant': 'MSME / Tenant',
-    'Pelaku Usaha': 'Business Owner',
-    'Penyelenggara': 'Event Organizer',
-    'Buat Akun TemuLapak': 'Create TemuLapak Account',
-    'Daftar Gratis': 'Register for Free',
-    'Masuk di sini': 'Sign in here',
-    'Masuk Sekarang': 'Sign In Now',
-    'Masuk dengan Google': 'Sign in with Google',
-    'Daftar dengan Google': 'Sign up with Google',
-    'Menghubungkan ke Google...': 'Connecting to Google...',
-    'atau lanjutkan dengan': 'or continue with',
-    'Lupa kata sandi?': 'Forgot password?',
-    'Atur Ulang': 'Reset',
-    'Kata Sandi': 'Password',
-    'Kata Sandi Baru': 'New Password',
-    'Simpan Kata Sandi Baru': 'Save New Password',
+  id: {
+    Home: 'Beranda',
+    'Explore Events': 'Jelajah Event',
+    'Host an Event': 'Pasang Event',
+    'Trust & Safety': 'Keamanan',
+    'Sign In': 'Masuk',
+    Dashboard: 'Dashboard Lapak',
+    'Sign Out': 'Keluar',
+    'Language selection': 'Pilihan Bahasa',
+    'Find · Match · Grow': 'Find · Match · Grow',
+    'Find Your Booth,': 'Temukan Lapak,',
+    'Meet Your Stage!': 'Temui Panggungnya!',
+    'Where MSMEs and bazaar organizers connect':
+      'Tempat UMKM dan penyelenggara bazar saling bertemu',
+    'Tell us about your business once. We will help you find events that match your products, city, and theme.':
+      'Ceritakan usahamu sekali saja. Sisanya kami bantu carikan event yang cocok dengan produk, kota, dan tema yang kamu bawa.',
+    'Find Events': 'Cari Event',
+    'Find MSMEs': 'Cari UMKM',
+    'Recommended for you': 'Rekomendasi untukmu',
+    'TemuLapak · Digital storefront for MSMEs':
+      'TemuLapak · Toko digital UMKM',
+    'Events that': 'Event yang',
+    'fit you best': 'cocok untukmu',
+    'Start Exploring': 'Mulai Jelajah',
+    'Explore events': 'Jelajahi event',
+    'Browse bazaars across cities, with schedules, themes, and booth pricing.':
+      'Telusuri bazar di berbagai kota, lengkap dengan jadwal, tema, dan harga booth.',
+    'Filter by your needs': 'Saring sesuai kebutuhan',
+    'Choose a city, date, or theme to find events that fit your products.':
+      'Pilih kota, tanggal, atau tema, lalu lihat hanya acara yang relevan buat dagangan kamu.',
+    'Track applications': 'Pantau pendaftaran',
+    'Track every status in one place, from pending approval to payment completed.':
+      'Menunggu persetujuan, siap bayar, sampai lunas: semua status terlihat di satu layar.',
+    'Fill your booths': 'Isi booth',
+    'with the best MSMEs': 'dengan UMKM terbaik',
+    'Hosting a bazaar or exhibition? Share the details, review interested vendors, and choose MSMEs that bring your event to life.':
+      'Punya bazar atau pameran? Pasang detailnya, lihat siapa saja yang tertarik, dan pilih UMKM yang membuat acaramu makin hidup.',
+    'Create an event': 'Buat event',
+    'Add dates, venue, pricing, and booth capacity, then upload your event banner.':
+      'Isi tanggal, lokasi, harga, dan jumlah booth, lalu unggah banner acaramu.',
+    'Select MSMEs': 'Pilih UMKM',
+    'Review applicants’ profiles and products, then approve those that best fit your event.':
+      'Lihat profil dan produk pendaftar, lalu setujui yang paling pas dengan tema acara.',
+    'Track payments': 'Cek pembayaran',
+    'See who has paid for their booths without tracking everything manually.':
+      'Pantau siapa saja yang sudah melunasi booth tanpa rekap manual.',
+    'Serious about': 'Serius soal',
+    trust: 'kepercayaan',
+    'Verified profiles': 'Profil terverifikasi',
+    'Admins verify MSME and event organizer identities before granting a verified badge.':
+      'Admin memeriksa identitas UMKM dan EO sebelum badge terverifikasi dipasang.',
+    'Clear payments, clear refunds': 'Bayar jelas, refund jelas',
+    'Payment amounts, deadlines, and refund rules are clearly stated upfront.':
+      'Nominal, tenggat, dan aturan pengembalian dana tertulis sejak awal.',
+    'Written agreements': 'Kesepakatan tertulis',
+    'An MoU protects both MSMEs and event organizers.':
+      'MoU melindungi UMKM sekaligus penyelenggara acara.',
+    'Your booth is ready to open': 'Lapakmu siap buka hari ini',
+    'Sign up for free, complete your profile, and let the right events find you.':
+      'Daftar gratis, lengkapi profil, dan biarkan event yang tepat menghampiri.',
+    'Sign Up for Free': 'Daftar Gratis',
+    Food: 'Kuliner',
+    Craft: 'Kriya',
+    remaining: 'sisa',
+    'Nusantara Flavors Market': 'Pasar Rasa Nusantara',
+    'Craft & Ceramics Fair': 'Pesta Kriya & Keramik',
+    'Dec 12–14, 2026': '12–14 Des 2026',
+    'Dec 19–21, 2026': '19–21 Des 2026',
+    'Dec 26–28, 2026': '26–28 Des 2026',
+    'Refunds and MoU': 'Refund dan MoU',
+    'Privacy Policy': 'Kebijakan Privasi',
+    'Contact Us': 'Hubungi Kami',
   },
 };
 

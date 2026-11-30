@@ -19,10 +19,10 @@ interface EventRegistrationPanelProps {
 }
 
 const STEPS = [
-  { step: 1, label: "Daftar" },
-  { step: 2, label: "Ditinjau EO" },
-  { step: 3, label: "Tanda tangan MoU" },
-  { step: 4, label: "Pembayaran" },
+  { step: 1, label: "Apply" },
+  { step: 2, label: "Organizer review" },
+  { step: 3, label: "Sign MoU" },
+  { step: 4, label: "Payment" },
 ];
 
 export function EventRegistrationPanel({
@@ -42,7 +42,7 @@ export function EventRegistrationPanel({
       setSubmitError(
         err instanceof Error
           ? err.message
-          : "Gagal mengirim pendaftaran ke server."
+          : "Failed to submit your application."
       );
     }
   };
@@ -56,23 +56,23 @@ export function EventRegistrationPanel({
             <CheckCircle2 size={22} />
           </div>
           <h2 className="mt-0 text-2xl font-extrabold text-[#1F2937]">
-            Pendaftaran Berhasil Dikirim
+            Application Submitted Successfully
           </h2>
           <p className="mt-2 text-sm text-[#4B5563]">
-            Usaha <strong>{submittedValues.businessName}</strong> sudah didaftarkan
-            untuk event <strong>{event.name}</strong> (
-            {submittedValues.boothCount} lapak · {formatRupiah(total)}). Status saat
-            ini menunggu peninjauan EO.
+            <strong>{submittedValues.businessName}</strong> has been registered
+            for <strong>{event.name}</strong> (
+            {submittedValues.boothCount} booths · {formatRupiah(total)}). The
+            application is awaiting organizer review.
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
             <Link
               href={APP_ROUTES.MY_REGISTRATIONS ?? "/my-registrations"}
               className={btn("primary")}
             >
-              Lihat Pendaftaran Saya
+              View My Applications
             </Link>
             <button type="button" onClick={onBack} className={btn("outline")}>
-              Kembali ke Jelajah Event
+              Back to Explore Events
             </button>
           </div>
         </div>
@@ -88,15 +88,15 @@ export function EventRegistrationPanel({
         className="mb-4 inline-flex cursor-pointer items-center gap-2 rounded-xl border-2 border-[#1F2937] bg-white px-3.5 py-2 text-sm font-bold text-[#1F2937] hover:bg-[#FFEDD5]"
       >
         <ArrowLeft size={16} />
-        Kembali ke Daftar Event
+        Back to Events
       </button>
 
       <div className="mb-6">
         <h1 className="m-0 text-3xl font-extrabold text-[#1F2937]">
-          Daftar Jadi Vendor
+          Apply as a Vendor
         </h1>
         <p className="mt-1 text-sm text-[#4B5563]">
-          Isi data usahamu. Penyelenggara akan meninjau pendaftaranmu.
+          Enter your business details. The organizer will review your application.
         </p>
       </div>
 
@@ -135,7 +135,7 @@ export function EventRegistrationPanel({
           </div>
 
           <div className="flex items-baseline justify-between border-b-2 border-dashed border-[#E5E7EB] pb-4">
-            <span className="text-sm text-[#4B5563]">Biaya lapak</span>
+            <span className="text-sm text-[#4B5563]">Booth fee</span>
             <span className="text-lg font-extrabold text-[#1F2937]">
               {formatRupiah(event.boothFee)}
             </span>

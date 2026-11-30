@@ -28,10 +28,10 @@ export function buildDefaultDictionary(
   return {
     nav: {
       items: MAIN_NAV_ITEMS.map(({ id, label }) => ({ id, label })),
-      loginButton: 'Masuk',
-      dashboardMenu: 'Dashboard Lapak',
-      logoutMenu: 'Keluar',
-      switcherAriaLabel: 'Pilihan Bahasa',
+      loginButton: 'Sign In',
+      dashboardMenu: 'Dashboard',
+      logoutMenu: 'Sign Out',
+      switcherAriaLabel: 'Language selection',
     },
     hero: { ...HERO_CONTENT },
     bazaarShowcase: {
@@ -73,7 +73,7 @@ export function buildDefaultDictionary(
       links: FOOTER_LINKS.map(({ id, label }) => ({ id, label })),
     },
     eventCard: {
-      remainingLabel: 'sisa',
+      remainingLabel: 'remaining',
     },
     events: events.map(({ id, title, theme, dateLabel }) => ({
       id,
@@ -223,6 +223,15 @@ export async function translateLandingDictionary(
 
   const flatTexts = flattenDictionary(baseDictionary);
   const overrides = UI_TERM_OVERRIDES[targetLang] ?? {};
+  if (targetLang === 'id') {
+    return {
+      dictionary: unflattenDictionary(
+        baseDictionary,
+        flatTexts.map((text) => overrides[text] ?? text)
+      ),
+      isFallback: false,
+    };
+  }
 
   const pendingIndices: number[] = [];
   const textsToTranslate: string[] = [];

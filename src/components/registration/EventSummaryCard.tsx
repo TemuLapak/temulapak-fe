@@ -11,7 +11,7 @@ export function EventSummaryCard({ event }: { event: EventSummary }) {
         {formatDate(event.date)} · {event.location}
       </p>
       <div className="flex justify-between gap-3 border-b-2 border-dashed border-[#1F2937] pb-3">
-        <span>Biaya lapak</span>
+        <span>Booth fee</span>
         <b>{formatRupiah(event.boothFee)}</b>
       </div>
       <StatusTimeline completed={0} />

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { formatDate } from "@/lib/format";
-import { MSME_CATEGORIES } from "@/constants/registration";
+import { getMsmeCategoryLabel } from "@/constants/registration";
 import type { Registration } from "@/types/registration";
 import { StatusBadge } from "./StatusBadge";
 import { btn, ui } from "./classes";
@@ -14,26 +14,19 @@ interface Props {
   busyId?: string | null;
 }
 
-function getCategoryLabel(category: string): string {
-  const normalized = category.toLowerCase();
-  return (
-    MSME_CATEGORIES.find((c) => c.value === normalized)?.label ?? category
-  );
-}
-
-/** Tabel "Pelamar Vendor" untuk EO. */
+/** Applicant table for event organizers. */
 export function ApplicationTable({ items, onApprove, onReject, busyId }: Props) {
   if (items.length === 0) {
-    return <div className={ui.card}>Belum ada pelamar untuk event ini.</div>;
+    return <div className={ui.card}>There are no applicants for this event yet.</div>;
   }
 
   return (
     <div className={`${ui.card} overflow-x-auto`}>
       <table className="w-full min-w-[640px] border-collapse">
-        <caption className="sr-only">Daftar pelamar vendor</caption>
+        <caption className="sr-only">Vendor applications</caption>
         <thead>
           <tr>
-            {["Usaha", "Kategori", "Didaftarkan", "Status", "Aksi"].map((h) => (
+            {["Business", "Category", "Applied", "Status", "Actions"].map((h) => (
               <th key={h} scope="col" className={ui.th}>
                 {h}
               </th>
@@ -55,7 +48,7 @@ export function ApplicationTable({ items, onApprove, onReject, busyId }: Props) 
                     {r.businessName}
                   </Link>
                 </td>
-                <td className={ui.td}>{getCategoryLabel(r.category)}</td>
+                <td className={ui.td}>{getMsmeCategoryLabel(r.category)}</td>
                 <td className={ui.td}>{formatDate(r.createdAt)}</td>
                 <td className={ui.td}>
                   <StatusBadge status={r.status} />
@@ -69,7 +62,7 @@ export function ApplicationTable({ items, onApprove, onReject, busyId }: Props) 
                         onClick={() => onApprove(r.id)}
                         className={btn("teal", true)}
                       >
-                        Terima
+                        Approve
                       </button>
                       <button
                         type="button"
@@ -77,7 +70,7 @@ export function ApplicationTable({ items, onApprove, onReject, busyId }: Props) 
                         onClick={() => onReject(r.id)}
                         className={btn("danger", true)}
                       >
-                        Tolak
+                        Reject
                       </button>
                     </div>
                   ) : (
@@ -85,7 +78,7 @@ export function ApplicationTable({ items, onApprove, onReject, busyId }: Props) 
                       href={`/vendor-applications/${r.id}`}
                       className={btn("outline", true)}
                     >
-                      Detail
+                      View details
                     </Link>
                   )}
                 </td>

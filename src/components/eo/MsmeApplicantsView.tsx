@@ -11,40 +11,41 @@ import type { EventItem } from '@/types/event';
 import type { Registration, RegistrationStatus } from '@/types/registration';
 import { formatDate } from '@/lib/format';
 import { APP_ROUTES } from '@/constants/routes';
+import { getMsmeCategoryLabel } from '@/constants/registration';
 
 type ApplicantFilterTab = 'all' | 'approved' | 'paid' | 'rejected';
 
 const APPLICANT_FILTER_TABS: { id: ApplicantFilterTab; label: string }[] = [
-  { id: 'all', label: 'Semua' },
-  { id: 'approved', label: 'Disetujui' },
-  { id: 'rejected', label: 'Ditolak' },
+  { id: 'all', label: 'All' },
+  { id: 'approved', label: 'Approved' },
+  { id: 'rejected', label: 'Rejected' },
 ];
 
 function getStatusPillStyle(status: RegistrationStatus) {
   switch (status) {
     case 'approved':
       return {
-        label: 'Disetujui',
+        label: 'Approved',
         className: 'bg-[#CCFBF1] text-[#0F766E] border-[#1F2937]',
       };
     case 'paid':
       return {
-        label: 'Lunas',
+        label: 'Paid',
         className: 'bg-[#0F766E] text-white border-[#1F2937]',
       };
     case 'rejected':
       return {
-        label: 'Ditolak',
+        label: 'Rejected',
         className: 'bg-[#FEE2E2] text-[#991B1B] border-[#1F2937]',
       };
     case 'cancelled':
       return {
-        label: 'Dibatalkan',
+        label: 'Cancelled',
         className: 'bg-[#F3F4F6] text-[#4B5563] border-[#1F2937]',
       };
     default:
       return {
-        label: 'Menunggu',
+        label: 'Pending',
         className: 'bg-[#FEF3C7] text-[#92400E] border-[#1F2937]',
       };
   }
@@ -78,7 +79,7 @@ export function MsmeApplicantsView({
       }
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : 'Gagal memuat daftar event EO'
+        err instanceof Error ? err.message : 'Failed to load your events.'
       );
     } finally {
       setIsLoadingEvents(false);
@@ -102,7 +103,7 @@ export function MsmeApplicantsView({
       setApplicants(data);
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : 'Gagal memuat pelamar vendor'
+        err instanceof Error ? err.message : 'Failed to load applicants.'
       );
     } finally {
       setIsLoadingApplicants(false);
@@ -143,7 +144,7 @@ export function MsmeApplicantsView({
       setError(
         err instanceof Error
           ? err.message
-          : 'Gagal memperbarui status pendaftaran'
+          : 'Failed to update application status.'
       );
     } finally {
       setProcessingId(null);
@@ -151,7 +152,7 @@ export function MsmeApplicantsView({
   }
 
   const countLabel = `${filteredApplicants.length} ${
-    filteredApplicants.length === 1 ? 'pelamar' : 'pelamar'
+    filteredApplicants.length === 1 ? 'applicant' : 'applicants'
   }`;
 
   return (
@@ -159,32 +160,32 @@ export function MsmeApplicantsView({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-[28px] md:text-[34px] font-extrabold text-[#1F2937] m-0 leading-tight">
-            Pelamar <span className="text-[#0F766E]">Msme</span>
+            <span className="text-[#0F766E]">MSME</span> Applicants
           </h1>
           <p className="text-[14px] text-[#6B7280] mt-1 mb-0">
-            Tinjau pendaftaran UMKM untuk event yang kamu kelola.
+            Review MSME applications for the events you manage.
           </p>
         </div>
       </div>
 
-      {/* Filter Cari Usaha & Dropdown Event Milik EO */}
+      {/* Business search and event filter */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
           <label className="block text-[13px] font-extrabold text-[#1F2937] mb-1.5">
-            Cari usaha
+            Search businesses
           </label>
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Nama usaha atau kategori..."
+            placeholder="Business name or category..."
             className="w-full min-h-[44px] px-4 rounded-full bg-white text-[14px] font-medium text-[#1F2937] border-2 border-[#1F2937] focus:outline-none focus:ring-2 focus:ring-[#0F766E]"
           />
         </div>
 
         <div>
           <label className="block text-[13px] font-extrabold text-[#1F2937] mb-1.5">
-            Event Saya
+            My Events
           </label>
           <select
             value={selectedEventId}
@@ -193,9 +194,9 @@ export function MsmeApplicantsView({
             className="w-full min-h-[44px] px-4 rounded-full bg-white text-[14px] font-bold text-[#1F2937] border-2 border-[#1F2937] focus:outline-none focus:ring-2 focus:ring-[#0F766E] disabled:bg-[#F3F4F6]"
           >
             {isLoadingEvents ? (
-              <option value="">Memuat event...</option>
+              <option value="">Loading events...</option>
             ) : events.length === 0 ? (
-              <option value="">Belum ada event yang kamu buat</option>
+              <option value="">You have not created any events yet</option>
             ) : (
               events.map((ev) => (
                 <option key={ev.id} value={ev.id}>
@@ -212,7 +213,7 @@ export function MsmeApplicantsView({
       ) : error ? (
         <div className="rounded-[24px] bg-white border-2 border-[#1F2937] p-8 flex flex-col items-start gap-4">
           <h2 className="text-[20px] font-extrabold text-[#991B1B] m-0">
-            Gagal memuat data pelamar
+            Failed to load applicants
           </h2>
           <p className="text-[14px] text-[#4B5563] m-0">{error}</p>
           <button
@@ -220,22 +221,21 @@ export function MsmeApplicantsView({
             onClick={() => void loadApplicants(selectedEventId)}
             className="min-h-[44px] px-6 rounded-full bg-[#F97316] text-[#1F2937] text-[14px] font-extrabold border-2 border-[#1F2937] hover:bg-[#FB923C] cursor-pointer"
           >
-            Coba Lagi
+            Try Again
           </button>
         </div>
       ) : events.length === 0 ? (
         <section className="rounded-[24px] bg-white border-2 border-[#1F2937] shadow-[0_6px_0_#1F2937] px-6 py-14 text-center flex flex-col items-center gap-3">
           <h2 className="text-[20px] font-extrabold text-[#1F2937] m-0">
-            Belum ada event yang dibuat
+            No events created yet
           </h2>
           <p className="text-[14px] text-[#6B7280] max-w-md m-0">
-            Buat event terlebih dahulu untuk mulai menerima dan memverifikasi
-            pendaftaran vendor UMKM.
+            Create an event to start receiving and reviewing MSME applications.
           </p>
         </section>
       ) : (
         <section className="rounded-[24px] bg-white border-2 border-[#1F2937] shadow-[0_6px_0_#1F2937] p-6 flex flex-col gap-5">
-          {/* Tab Filter Status */}
+          {/* Application status filters */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="inline-flex flex-wrap items-center p-1 rounded-full bg-white border-2 border-[#1F2937]">
               {APPLICANT_FILTER_TABS.map((tab) => {
@@ -265,11 +265,11 @@ export function MsmeApplicantsView({
           {filteredApplicants.length === 0 ? (
             <div className="py-10 text-center flex flex-col items-center gap-2">
               <p className="text-[17px] font-extrabold text-[#1F2937] m-0">
-                Belum ada pelamar vendor
+                No applicants yet
               </p>
               <p className="text-[14px] text-[#6B7280] max-w-md m-0">
-                Belum ada UMKM yang mendaftar atau sesuai dengan filter yang
-                dipilih pada event ini.
+                No MSMEs have applied or match the selected filter for this
+                event.
               </p>
             </div>
           ) : (
@@ -277,9 +277,9 @@ export function MsmeApplicantsView({
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-[#E5E7EB] text-[12px] font-extrabold text-[#4B5563]">
-                    <th className="pb-3 pr-4">Usaha</th>
-                    <th className="pb-3 pr-4">Kategori</th>
-                    <th className="pb-3 pr-4">Didaftarkan</th>
+                    <th className="pb-3 pr-4">Business</th>
+                    <th className="pb-3 pr-4">Category</th>
+                    <th className="pb-3 pr-4">Applied</th>
                     <th className="pb-3 pr-4">Status</th>
                     <th className="pb-3 text-right">Aksi</th>
                   </tr>
@@ -298,13 +298,13 @@ export function MsmeApplicantsView({
                           </p>
                           {item.boothCount > 1 && (
                             <p className="text-[12px] text-[#6B7280] mt-0.5 mb-0">
-                              {item.boothCount} lapak
+                              {item.boothCount} booths
                             </p>
                           )}
                         </td>
 
                         <td className="py-4 pr-4 text-[13px] font-semibold text-[#1F2937] capitalize whitespace-nowrap">
-                          {item.category || '-'}
+                          {getMsmeCategoryLabel(item.category) || '-'}
                         </td>
 
                         <td className="py-4 pr-4 text-[13px] font-semibold text-[#1F2937] whitespace-nowrap">
@@ -331,7 +331,7 @@ export function MsmeApplicantsView({
                                   }
                                   className="inline-flex items-center justify-center min-h-[34px] px-4 rounded-full bg-[#0F766E] text-white text-[12px] font-extrabold border-2 border-[#1F2937] hover:bg-[#115E59] disabled:opacity-50 cursor-pointer transition-colors"
                                 >
-                                  Terima
+                                  Approve
                                 </button>
 
                                 <button
@@ -342,7 +342,7 @@ export function MsmeApplicantsView({
                                   }
                                   className="inline-flex items-center justify-center min-h-[34px] px-4 rounded-full bg-white text-[#991B1B] text-[12px] font-extrabold border-2 border-[#991B1B] hover:bg-[#FEE2E2] disabled:opacity-50 cursor-pointer transition-colors"
                                 >
-                                  Tolak
+                                  Reject
                                 </button>
                               </>
                             )}

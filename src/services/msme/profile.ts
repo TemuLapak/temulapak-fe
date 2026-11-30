@@ -99,7 +99,7 @@ export async function fetchMyMsmeProfile(): Promise<MsmeBusinessProfile | null> 
 
   const json = await res.json().catch(() => null);
   if (!res.ok) {
-    throw new Error(json?.message || `Gagal memuat profil usaha (${res.status})`);
+    throw new Error(json?.message || `Failed to load business profile (status ${res.status}).`);
   }
 
   const data = json?.data ?? json;
@@ -128,7 +128,7 @@ export async function createMsmeProfile(
 
   const json = await res.json().catch(() => null);
   if (!res.ok) {
-    throw new Error(json?.message || `Gagal membuat profil usaha (${res.status})`);
+    throw new Error(json?.message || `Failed to create business profile (status ${res.status}).`);
   }
 
   const normalized = normalizeMsmeProfile(json?.data ?? json);
@@ -155,7 +155,7 @@ export async function updateMsmeProfile(
   const json = await res.json().catch(() => null);
   if (!res.ok) {
     throw new Error(
-      json?.message || `Gagal memperbarui profil usaha (${res.status})`
+      json?.message || `Failed to update business profile (status ${res.status}).`
     );
   }
 
@@ -178,7 +178,7 @@ export async function addMsmeProduct(
 
   const json = await res.json().catch(() => null);
   if (!res.ok) {
-    throw new Error(json?.message || `Gagal menambahkan produk (${res.status})`);
+    throw new Error(json?.message || `Failed to add product (status ${res.status}).`);
   }
 
   const data = json?.data ?? json;
@@ -204,6 +204,6 @@ export async function removeMsmeProduct(
 
   if (!res.ok) {
     const json = await res.json().catch(() => null);
-    throw new Error(json?.message || `Gagal menghapus produk (${res.status})`);
+    throw new Error(json?.message || `Failed to remove product (status ${res.status}).`);
   }
 }

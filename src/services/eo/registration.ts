@@ -178,7 +178,7 @@ export function normalizeEoApplicant(
         raw.businessName ??
         raw.business_name ??
         raw.umkmName ??
-        "UMKM"
+        "MSME"
     ),
     category: String(
       msmeObj?.category ??
@@ -238,11 +238,11 @@ export async function fetchMyEoEvents(): Promise<EoEventOption[]> {
   });
 
   if (res.status === 401) {
-    throw new Error("Sesi login berakhir atau belum login. Silakan login kembali.");
+    throw new Error("Your session has expired or you are not signed in. Please sign in again.");
   }
 
   if (!res.ok) {
-    throw new Error(`Gagal memuat daftar event EO (status ${res.status})`);
+    throw new Error(`Failed to load your events (status ${res.status}).`);
   }
 
   const json = await res.json();
@@ -284,7 +284,7 @@ export async function fetchApplicantsByEvent(
   );
 
   if (res.status === 401) {
-    throw new Error("Sesi login berakhir atau belum login. Silakan login kembali.");
+    throw new Error("Your session has expired or you are not signed in. Please sign in again.");
   }
 
   if (res.status === 404) {
@@ -294,7 +294,7 @@ export async function fetchApplicantsByEvent(
   const json = await res.json().catch(() => null);
   if (!res.ok) {
     throw new Error(
-      json?.message || `Gagal memuat pelamar vendor (status ${res.status})`
+      json?.message || `Failed to load applicants (status ${res.status}).`
     );
   }
 
@@ -323,13 +323,13 @@ export async function fetchApplicantById(id: string): Promise<Registration> {
   );
 
   if (res.status === 401) {
-    throw new Error("Sesi login berakhir atau belum login. Silakan login kembali.");
+    throw new Error("Your session has expired or you are not signed in. Please sign in again.");
   }
 
   const json = await res.json().catch(() => null);
   if (!res.ok) {
     throw new Error(
-      json?.message || `Gagal memuat detail pelamar (status ${res.status})`
+      json?.message || `Failed to load applicant details (status ${res.status}).`
     );
   }
 
@@ -357,13 +357,13 @@ export async function updateApplicantStatus(
   );
 
   if (res.status === 401) {
-    throw new Error("Sesi login berakhir atau belum login. Silakan login kembali.");
+    throw new Error("Your session has expired or you are not signed in. Please sign in again.");
   }
 
   const data = await res.json().catch(() => null);
   if (!res.ok) {
     throw new Error(
-      data?.message || `Gagal memperbarui status registrasi (status ${res.status})`
+      data?.message || `Failed to update application status (status ${res.status}).`
     );
   }
 
@@ -389,13 +389,13 @@ export async function fetchMsmeDetailForEo(ids: {
   });
 
   if (res.status === 401) {
-    throw new Error("Sesi login berakhir atau belum login. Silakan login kembali.");
+    throw new Error("Your session has expired or you are not signed in. Please sign in again.");
   }
   if (res.status === 404) return null;
 
   const json = await res.json().catch(() => null);
   if (!res.ok) {
-    throw new Error(json?.message || `Gagal memuat detail UMKM (status ${res.status})`);
+    throw new Error(json?.message || `Failed to load MSME details (status ${res.status}).`);
   }
 
   const data = json?.data ?? json;

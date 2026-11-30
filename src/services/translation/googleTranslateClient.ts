@@ -22,6 +22,22 @@ export interface GoogleTranslationResult {
 
 const MYMEMORY_API_URL = 'https://api.mymemory.translated.net/get';
 
+function decodeHtmlEntities(text: string): string {
+  const entities: Record<string, string> = {
+    '&amp;': '&',
+    '&lt;': '<',
+    '&gt;': '>',
+    '&quot;': '"',
+    '&apos;': "'",
+    '&#39;': "'",
+    '&#x27;': "'",
+  };
+  return text.replace(
+    /&amp;|&lt;|&gt;|&quot;|&apos;|&#39;|&#x27;/g,
+    (entity) => entities[entity]
+  );
+}
+
 function chunkArray<T>(items: T[], chunkSize: number): T[][] {
   const chunks: T[][] = [];
   for (let i = 0; i < items.length; i += chunkSize) {
@@ -73,7 +89,9 @@ async function requestCloudV2Translation(
       throw new Error('Invalid translation payload length from Google Cloud V2');
     }
 
-    translatedResults.push(...translations.map((item) => item.translatedText));
+    translatedResults.push(
+      ...translations.map((item) => decodeHtmlEntities(item.translatedText))
+    );
   }
 
   return translatedResults;
@@ -114,7 +132,7 @@ async function translateSingleWithMyMemory(
       return text;
     }
 
-    return data.responseData.translatedText;
+    return decodeHtmlEntities(data.responseData.translatedText);
   } catch {
     return text;
   }

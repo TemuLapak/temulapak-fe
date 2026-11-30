@@ -14,21 +14,21 @@ export function DecisionPanel({ onApprove, onReject, disabled }: Props) {
   const [error, setError] = useState<string>();
 
   const reject = () => {
-    if (!note.trim()) return setError("Tulis alasan penolakan untuk UMKM.");
+    if (!note.trim()) return setError("Enter a reason for rejecting this application.");
     setError(undefined);
     onReject(note.trim());
   };
 
   return (
     <section className={ui.card}>
-      <h2 className="mb-4 mt-0 text-xl font-extrabold">Keputusan</h2>
+      <h2 className="mb-4 mt-0 text-xl font-extrabold">Decision</h2>
       <label className={`${ui.label} mb-4`}>
-        Catatan untuk UMKM
+        Note for MSME
         <textarea
           rows={4}
           value={note}
           onChange={(e) => setNote(e.target.value)}
-          placeholder="Wajib diisi jika ditolak"
+          placeholder="Required when rejecting"
           aria-invalid={!!error}
           className={ui.field}
         />
@@ -36,10 +36,10 @@ export function DecisionPanel({ onApprove, onReject, disabled }: Props) {
       </label>
       <div className="flex flex-wrap gap-3">
         <button disabled={disabled} onClick={() => onApprove(note.trim() || undefined)} className={btn("teal")}>
-          Terima
+          Approve
         </button>
         <button disabled={disabled} onClick={reject} className={btn("danger")}>
-          Tolak
+          Reject
         </button>
       </div>
     </section>

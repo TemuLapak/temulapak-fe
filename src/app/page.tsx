@@ -9,7 +9,7 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
-      <Suspense fallback={<div className="tl-wrap py-16">Memuat bazar pilihan...</div>}>
+      <Suspense fallback={<div className="tl-wrap py-16">Loading featured bazaars...</div>}>
         <BazaarShowcaseSection />
       </Suspense>
       <EoStepsSection />

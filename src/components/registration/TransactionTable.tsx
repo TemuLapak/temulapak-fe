@@ -5,15 +5,15 @@ import { cx, ui } from "./classes";
 
 export function TransactionTable({ items }: { items: Transaction[] }) {
   if (items.length === 0) {
-    return <div className={ui.card}>Belum ada transaksi.</div>;
+    return <div className={ui.card}>No transactions yet.</div>;
   }
   return (
     <div className={`${ui.card} overflow-x-auto`}>
       <table className="w-full min-w-[720px] border-collapse">
-        <caption className="sr-only">Riwayat transaksi</caption>
+        <caption className="sr-only">Transaction history</caption>
         <thead>
           <tr>
-            {["Referensi", "Event", "Metode", "Jumlah", "Tanggal", "Status"].map((h) => (
+            {["Reference", "Event", "Method", "Amount", "Date", "Status"].map((h) => (
               <th key={h} scope="col" className={ui.th}>{h}</th>
             ))}
           </tr>

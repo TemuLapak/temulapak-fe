@@ -6,7 +6,7 @@ import { useParams } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import {
   completedSteps,
-  MSME_CATEGORIES,
+  getMsmeCategoryLabel,
   STATUS_META,
   TIMELINE_STEPS,
 } from "@/constants/registration";
@@ -33,7 +33,7 @@ export default function RegistrationDetailPage() {
       } catch (err) {
         if (active) {
           setErrorMsg(
-            err instanceof Error ? err.message : "Gagal memuat detail."
+            err instanceof Error ? err.message : "Failed to load application details."
           );
         }
       } finally {
@@ -47,10 +47,9 @@ export default function RegistrationDetailPage() {
 
   const doneCount = registration ? completedSteps(registration.status) : 0;
   const badge = registration ? STATUS_META[registration.status] : null;
-  const categoryLabel =
-    MSME_CATEGORIES.find((c) => c.value === registration?.category)?.label ??
-    registration?.category ??
-    "-";
+  const categoryLabel = registration
+    ? getMsmeCategoryLabel(registration.category)
+    : "-";
 
   return (
     <div className="mx-auto max-w-4xl space-y-6">
@@ -59,12 +58,12 @@ export default function RegistrationDetailPage() {
         className="inline-flex items-center gap-2 rounded-xl border-2 border-[#1F2937] bg-white px-3.5 py-2 text-sm font-bold text-[#1F2937] no-underline hover:bg-[#FFEDD5]"
       >
         <ArrowLeft size={16} />
-        Kembali ke Pendaftaran Saya
+        Back to My Applications
       </Link>
 
       {loading && (
         <div className={ui.card}>
-          <p className="m-0 text-sm text-[#4B5563]">Memuat detail...</p>
+          <p className="m-0 text-sm text-[#4B5563]">Loading details...</p>
         </div>
       )}
 
@@ -112,7 +111,7 @@ export default function RegistrationDetailPage() {
 
           <div className="space-y-2 rounded-2xl border border-[#E5E7EB] bg-[#FFFDF9] p-4 text-sm">
             <div className="flex justify-between">
-              <span className="text-[#4B5563]">Nama usaha</span>
+              <span className="text-[#4B5563]">Business name</span>
               <span className="font-bold text-[#1F2937]">
                 {registration.businessName || "-"}
               </span>
@@ -122,13 +121,13 @@ export default function RegistrationDetailPage() {
               <span className="font-bold text-[#1F2937]">{categoryLabel}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-[#4B5563]">Jumlah lapak</span>
+              <span className="text-[#4B5563]">Number of booths</span>
               <span className="font-bold text-[#1F2937]">
                 {registration.boothCount}
               </span>
             </div>
             <div className="flex justify-between">
-              <span className="text-[#4B5563]">Nomor WhatsApp</span>
+              <span className="text-[#4B5563]">WhatsApp number</span>
               <span className="font-bold text-[#1F2937]">
                 {registration.phone || "-"}
               </span>
@@ -138,7 +137,7 @@ export default function RegistrationDetailPage() {
           {registration.description && (
             <div className="rounded-2xl border border-[#E5E7EB] bg-white p-4 text-sm text-[#374151]">
               <p className="mt-0 mb-1 text-xs font-bold text-[#6B7280]">
-                Deskripsi produk
+                Product description
               </p>
               <p className="m-0">{registration.description}</p>
             </div>
@@ -147,7 +146,7 @@ export default function RegistrationDetailPage() {
           {registration.status === "rejected" &&
             registration.rejectionReason && (
               <div className="rounded-2xl border border-[#FECACA] bg-[#FEF2F2] p-4 text-sm text-[#991B1B]">
-                <strong>Alasan penolakan:</strong> {registration.rejectionReason}
+                <strong>Reason for rejection:</strong> {registration.rejectionReason}
               </div>
             )}
 
@@ -156,14 +155,14 @@ export default function RegistrationDetailPage() {
               href={`/my-registrations/${id}/agreement`}
               className={btn("outline")}
             >
-              Perjanjian MoU
+              MoU Agreement
             </Link>
             {registration.status === "approved" && (
               <Link
                 href={`/my-registrations/${id}/payment`}
                 className={btn("primary")}
               >
-                Lanjut Pembayaran
+                Continue to Payment
               </Link>
             )}
           </div>

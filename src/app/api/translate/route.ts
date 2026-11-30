@@ -26,7 +26,7 @@ export async function POST(request: NextRequest) {
 
     if (!isSupportedLocale(targetLang) || !isSupportedLocale(sourceLang)) {
       return NextResponse.json(
-        { message: 'Kode bahasa tidak didukung.' },
+        { message: 'Unsupported language code.' },
         { status: 400 }
       );
     }

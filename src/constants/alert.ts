@@ -3,8 +3,8 @@ import { AlertVariant } from '@/types/alert';
 export const ALERT_CONFIG = {
   DEFAULT_DURATION_MS: 4500,
   MAX_VISIBLE_ALERTS: 4,
-  REGION_ARIA_LABEL: 'Notifikasi Sistem',
-  CLOSE_BUTTON_ARIA_LABEL: 'Tutup notifikasi',
+  REGION_ARIA_LABEL: 'System notifications',
+  CLOSE_BUTTON_ARIA_LABEL: 'Close notification',
 } as const;
 
 export interface AlertVariantTheme {

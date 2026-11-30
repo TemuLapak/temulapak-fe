@@ -13,12 +13,12 @@ import type { MsmeCategory } from '@/types/registration';
 import { ALERT_VARIANT_THEMES } from '@/constants/alert'; // sesuaikan path jika berbeda
 
 const MSME_CATEGORY_OPTIONS: { value: MsmeCategory; label: string }[] = [
-  { value: 'food', label: 'Makanan & Minuman' },
+  { value: 'food', label: 'Food & Beverage' },
   { value: 'fashion', label: 'Fashion' },
-  { value: 'services', label: 'Jasa' },
-  { value: 'trade and retail', label: 'Perdagangan & Ritel' },
-  { value: 'agribusiness', label: 'Agribisnis' },
-  { value: 'creative', label: 'Kreatif & Kriya' },
+  { value: 'services', label: 'Services' },
+  { value: 'trade and retail', label: 'Trade & Retail' },
+  { value: 'agribusiness', label: 'Agribusiness' },
+  { value: 'creative', label: 'Creative & Crafts' },
 ];
 
 function isMsmeCategory(val: string): val is MsmeCategory {
@@ -57,7 +57,7 @@ export function BusinessProfileView() {
       }
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : 'Gagal memuat profil usaha'
+        err instanceof Error ? err.message : 'Failed to load business profile.'
       );
     } finally {
       setIsLoading(false);
@@ -74,7 +74,7 @@ export function BusinessProfileView() {
     setSuccessMessage(null);
 
     if (!msmeName.trim() || !category.trim()) {
-      setError('Nama usaha dan kategori usaha wajib diisi.');
+      setError('Business name and category are required.');
       return;
     }
 
@@ -97,17 +97,17 @@ export function BusinessProfileView() {
               ? updated.products
               : (prev?.products ?? []),
         }));
-        setSuccessMessage('Profil usaha berhasil diperbarui.');
+        setSuccessMessage('Business profile updated successfully.');
       } else {
         const created = await createMsmeProfile(payload);
         setProfile(created);
         setSuccessMessage(
-          'Profil usaha berhasil dibuat! Sekarang kamu bisa menambahkan daftar produk usaha.'
+          'Business profile created! You can now add your products.'
         );
       }
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : 'Gagal menyimpan profil usaha'
+        err instanceof Error ? err.message : 'Failed to save business profile.'
       );
     } finally {
       setIsSavingProfile(false);
@@ -117,7 +117,7 @@ export function BusinessProfileView() {
   async function handleAddProduct(e: React.FormEvent) {
     e.preventDefault();
     if (!profile?.id) {
-      setError('Simpan profil usaha terlebih dahulu sebelum menambah produk.');
+      setError('Save your business profile before adding products.');
       return;
     }
     const trimmed = newProductName.trim();
@@ -132,10 +132,10 @@ export function BusinessProfileView() {
         prev ? { ...prev, products: [...prev.products, added] } : prev
       );
       setNewProductName('');
-      setSuccessMessage('Produk usaha berhasil ditambahkan.');
+      setSuccessMessage('Product added successfully.');
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : 'Gagal menambahkan produk'
+        err instanceof Error ? err.message : 'Failed to add product.'
       );
     } finally {
       setIsAddingProduct(false);
@@ -157,10 +157,10 @@ export function BusinessProfileView() {
             }
           : prev
       );
-      setSuccessMessage('Produk usaha berhasil dihapus.');
+      setSuccessMessage('Product removed successfully.');
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : 'Gagal menghapus produk'
+        err instanceof Error ? err.message : 'Failed to remove product.'
       );
     } finally {
       setDeletingProductId(null);
@@ -183,8 +183,8 @@ export function BusinessProfileView() {
           Business <span className="text-[#0F766E]">Profile</span>
         </h1>
         <p className="text-[14px] text-[#6B7280] mt-1 mb-0">
-          Kelola profil usaha dan daftar produk yang akan kamu tawarkan saat
-          mendaftar event.
+          Manage your business profile and the products you offer when applying
+          to events.
         </p>
       </div>
 
@@ -210,21 +210,21 @@ export function BusinessProfileView() {
           <span
             className={`px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${successTheme.badgeBgClass} ${successTheme.badgeTextClass}`}
           >
-            Berhasil
+            Success
           </span>
           <span className={successTheme.badgeTextClass}>{successMessage}</span>
         </div>
       )}
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
-        {/* Form Profil Usaha */}
+        {/* Business Profile Form */}
         <form
           onSubmit={(e) => void handleSaveProfile(e)}
           className="lg:col-span-2 rounded-[24px] bg-white border-2 border-[#1F2937] shadow-[0_6px_0_#1F2937] p-6 flex flex-col gap-5"
         >
           <div className="flex items-center justify-between gap-2">
             <h2 className="text-[19px] font-extrabold text-[#1F2937] m-0">
-              Profil Usaha
+              Business Profile
             </h2>
             <span
               className={`px-3 py-1 rounded-full text-[12px] font-extrabold border-2 border-[#1F2937] ${
@@ -233,21 +233,21 @@ export function BusinessProfileView() {
                   : 'bg-[#FEF3C7] text-[#92400E]'
               }`}
             >
-              {profile ? 'Sudah Terdaftar' : 'Belum Dibuat'}
+              {profile ? 'Created' : 'Not created'}
             </span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-[13px] font-extrabold text-[#1F2937] mb-1.5">
-                Nama Usaha *
+                Business Name *
               </label>
               <input
                 type="text"
                 required
                 value={msmeName}
                 onChange={(e) => setMsmeName(e.target.value)}
-                placeholder="Contoh: Kopi Sore Jogja"
+                placeholder="e.g. Maya’s Coffee"
                 className="w-full min-h-[44px] px-4 rounded-xl bg-white text-[14px] font-medium text-[#1F2937] border-2 border-[#1F2937] focus:outline-none focus:ring-2 focus:ring-[#0F766E]"
               />
             </div>
@@ -271,26 +271,26 @@ export function BusinessProfileView() {
 
             <div>
               <label className="block text-[13px] font-extrabold text-[#1F2937] mb-1.5">
-                Kota / Kabupaten
+                City / Regency
               </label>
               <input
                 type="text"
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
-                placeholder="Contoh: Bantul"
+                placeholder="e.g. Bantul"
                 className="w-full min-h-[44px] px-4 rounded-xl bg-white text-[14px] font-medium text-[#1F2937] border-2 border-[#1F2937] focus:outline-none focus:ring-2 focus:ring-[#0F766E]"
               />
             </div>
 
             <div>
               <label className="block text-[13px] font-extrabold text-[#1F2937] mb-1.5">
-                Provinsi
+                Province
               </label>
               <input
                 type="text"
                 value={province}
                 onChange={(e) => setProvince(e.target.value)}
-                placeholder="Contoh: DI Yogyakarta"
+                placeholder="e.g. Yogyakarta"
                 className="w-full min-h-[44px] px-4 rounded-xl bg-white text-[14px] font-medium text-[#1F2937] border-2 border-[#1F2937] focus:outline-none focus:ring-2 focus:ring-[#0F766E]"
               />
             </div>
@@ -298,13 +298,13 @@ export function BusinessProfileView() {
 
           <div>
             <label className="block text-[13px] font-extrabold text-[#1F2937] mb-1.5">
-              Deskripsi Usaha
+              Business Description
             </label>
             <textarea
               rows={4}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              placeholder="Tuliskan deskripsi singkat usaha dan produk unggulanmu..."
+              placeholder="Describe your business and featured products..."
               className="w-full p-3.5 rounded-2xl bg-white text-[14px] font-medium text-[#1F2937] border-2 border-[#1F2937] focus:outline-none focus:ring-2 focus:ring-[#0F766E]"
             />
           </div>
@@ -316,23 +316,22 @@ export function BusinessProfileView() {
               className="min-h-[44px] px-6 rounded-full bg-[#F97316] text-[#1F2937] text-[14px] font-extrabold border-2 border-[#1F2937] shadow-[0_3px_0_#1F2937] hover:bg-[#FB923C] disabled:opacity-50 cursor-pointer transition-colors"
             >
               {isSavingProfile
-                ? 'Menyimpan...'
+                ? 'Saving...'
                 : profile
-                  ? 'Simpan Perubahan'
-                  : 'Simpan Profil Usaha'}
+                  ? 'Save Changes'
+                  : 'Save Business Profile'}
             </button>
           </div>
         </form>
 
-        {/* Panel Produk Usaha */}
+        {/* Business Products Panel */}
         <section className="rounded-[24px] bg-white border-2 border-[#1F2937] shadow-[0_6px_0_#1F2937] p-6 flex flex-col gap-4">
           <div>
             <h2 className="text-[19px] font-extrabold text-[#1F2937] m-0">
-              Produk Usaha
+              Business Products
             </h2>
             <p className="text-[13px] text-[#6B7280] mt-1 mb-0">
-              Tambahkan produk apa saja yang kamu siapkan saat pendaftaran
-              event.
+              Add the products you plan to offer at events.
             </p>
           </div>
 
@@ -346,7 +345,7 @@ export function BusinessProfileView() {
               onChange={(e) => setNewProductName(e.target.value)}
               disabled={!profile?.id || isAddingProduct}
               placeholder={
-                profile?.id ? 'Nama produk...' : 'Simpan profil dulu...'
+                profile?.id ? 'Product name...' : 'Save your profile first...'
               }
               className="flex-1 min-w-0 min-h-[42px] px-3.5 rounded-xl bg-white text-[13px] font-medium text-[#1F2937] border-2 border-[#1F2937] focus:outline-none focus:ring-2 focus:ring-[#0F766E] disabled:bg-[#F3F4F6]"
             />
@@ -357,18 +356,18 @@ export function BusinessProfileView() {
               }
               className="min-h-[42px] px-4 rounded-xl bg-[#0F766E] text-white text-[13px] font-extrabold border-2 border-[#1F2937] hover:bg-[#115E59] disabled:opacity-50 cursor-pointer transition-colors"
             >
-              {isAddingProduct ? '...' : '+ Tambah'}
+              {isAddingProduct ? '...' : '+ Add'}
             </button>
           </form>
 
           {!profile?.id ? (
             <div className="rounded-2xl bg-[#FFFBF2] border-2 border-dashed border-[#1F2937] p-4 text-[13px] text-[#4B5563]">
-              Buat dan simpan <strong>Profil Usaha</strong> terlebih dahulu
-              sebelum menambahkan daftar produk.
+              Create and save your <strong>Business Profile</strong> before
+              adding products.
             </div>
           ) : profile.products.length === 0 ? (
             <div className="rounded-2xl bg-[#FFFBF2] border-2 border-dashed border-[#D1D5DB] p-4 text-center text-[13px] text-[#6B7280]">
-              Belum ada produk yang ditambahkan.
+              No products have been added yet.
             </div>
           ) : (
             <ul className="flex flex-col gap-2 list-none p-0 m-0">
@@ -384,7 +383,7 @@ export function BusinessProfileView() {
                     type="button"
                     disabled={deletingProductId === prod.id}
                     onClick={() => void handleRemoveProduct(prod.id)}
-                    aria-label={`Hapus ${prod.product_name}`}
+                    aria-label={`Remove ${prod.product_name}`}
                     className={`w-7 h-7 shrink-0 rounded-full bg-white text-[13px] font-extrabold border-2 ${errorTheme.borderClass} ${errorTheme.badgeTextClass} hover:bg-[#FEE2E2] disabled:opacity-50 cursor-pointer flex items-center justify-center`}
                   >
                     ×

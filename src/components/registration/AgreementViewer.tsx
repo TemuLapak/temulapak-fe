@@ -34,11 +34,11 @@ export function AgreementViewer({ agreement, onSign }: Props) {
             signed ? "bg-[#0F766E] text-white" : "bg-[#FFEDD5] text-[#7C2D12]"
           }`}
         >
-          {signed ? "Sudah ditandatangani" : "Menunggu tanda tangan"}
+          {signed ? "Signed" : "Awaiting signature"}
         </span>
       </div>
 
-      <div className="max-h-96 overflow-y-auto rounded-[14px] border-2 border-[#1F2937] p-4" tabIndex={0} aria-label="Isi perjanjian">
+      <div className="max-h-96 overflow-y-auto rounded-[14px] border-2 border-[#1F2937] p-4" tabIndex={0} aria-label="Agreement contents">
         {agreement.terms.map((p, i) => (
           <p key={i} className="mb-3 mt-0 last:mb-0">{p}</p>
         ))}
@@ -46,23 +46,23 @@ export function AgreementViewer({ agreement, onSign }: Props) {
 
       {signed ? (
         <p className="mb-0 mt-4 text-sm text-gray-600">
-          Ditandatangani pada {agreement.signedAt ? formatDate(agreement.signedAt) : "-"}.
+          Signed on {agreement.signedAt ? formatDate(agreement.signedAt) : "-"}.
         </p>
       ) : onSign ? (
         <div className="mt-4">
           <label className="mb-4 flex items-center gap-2.5 text-sm">
             <input type="checkbox" className="size-5" checked={read} onChange={(e) => setRead(e.target.checked)} />
-            Saya sudah membaca dan menyetujui isi perjanjian ini.
+            I have read and agree to this agreement.
           </label>
           <button disabled={!read || signing} onClick={sign} className={btn("teal")}>
-            {signing ? "Menyimpan..." : "Tanda tangan MoU"}
+            {signing ? "Saving..." : "Sign MoU"}
           </button>
         </div>
       ) : null}
 
       {agreement.documentUrl && (
         <a href={agreement.documentUrl} target="_blank" rel="noreferrer" className={`${btn("outline", true)} mt-4`}>
-          Unduh dokumen
+          Download document
         </a>
       )}
     </section>

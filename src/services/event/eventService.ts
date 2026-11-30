@@ -417,6 +417,17 @@ export function formatMonthDayOnly(dateInput?: string | null): string {
 
 export function getThemeDisplayLabel(theme?: string | null): string {
   if (!theme) return EVENT_PAGE_COPY.form.preview.placeholderTheme;
+  const localizedThemeLabels: Record<string, string> = {
+    kuliner: 'Food',
+    'kerajinan / kriya': 'Craft',
+    kriya: 'Craft',
+    teknologi: 'Technology',
+    'pertanian & agribisnis': 'Agriculture & Agribusiness',
+    'ekonomi kreatif': 'Creative Economy',
+    umum: 'General',
+  };
+  const localizedTheme = localizedThemeLabels[theme.trim().toLowerCase()];
+  if (localizedTheme) return localizedTheme;
   return (
     EVENT_THEME_LABELS[theme as EventTheme] ??
     theme.charAt(0).toUpperCase() + theme.slice(1).replace('_', ' ')

@@ -10,25 +10,25 @@ import { APP_ROUTES } from './routes';
 
 export const HERO_CONTENT: HeroContent = {
   badge: 'Find · Match · Grow',
-  titleHighlight: 'Temukan Lapak,',
-  titleMain: 'Temui Panggungnya!',
-  subtitleBold: 'Tempat UMKM dan penyelenggara bazar saling bertemu',
+  titleHighlight: 'Find Your Booth,',
+  titleMain: 'Meet Your Stage!',
+  subtitleBold: 'Where MSMEs and bazaar organizers connect',
   description:
-    'Ceritakan usahamu sekali saja. Sisanya kami bantu carikan event yang cocok dengan produk, kota, dan tema yang kamu bawa.',
-  primaryCta: { label: 'Cari Event', href: APP_ROUTES.LOGIN },
-  secondaryCta: { label: 'Cari UMKM', href: APP_ROUTES.EO_SECTION },
-  tickerHeader: 'Rekomendasi untukmu',
-  tickerFooter: 'TemuLapak · Toko digital UMKM',
+    'Tell us about your business once. We will help you find events that match your products, city, and theme.',
+  primaryCta: { label: 'Find Events', href: APP_ROUTES.LOGIN },
+  secondaryCta: { label: 'Find MSMEs', href: APP_ROUTES.EO_SECTION },
+  tickerHeader: 'Recommended for you',
+  tickerFooter: 'TemuLapak · Digital storefront for MSMEs',
 };
 
 export const FALLBACK_FEATURED_EVENTS: BazaarEvent[] = [
   {
     id: 'evt-1',
     slug: 'pasar-rasa-nusantara-jogja',
-    title: 'Pasar Rasa Nusantara',
-    theme: 'Kuliner',
+    title: 'Nusantara Flavors Market',
+    theme: 'Food',
     city: 'Yogyakarta',
-    dateLabel: '12–14 Des 2026',
+    dateLabel: 'Dec 12–14, 2026',
     boothPriceFormatted: 'Rp 1.250.000',
     remainingQuota: 8,
     cardAccentHex: '#0F766E',
@@ -40,7 +40,7 @@ export const FALLBACK_FEATURED_EVENTS: BazaarEvent[] = [
     title: 'Lokal Wardrobe Week',
     theme: 'Fashion',
     city: 'Bandung',
-    dateLabel: '19–21 Des 2026',
+    dateLabel: 'Dec 19–21, 2026',
     boothPriceFormatted: 'Rp 1.750.000',
     remainingQuota: 5,
     cardAccentHex: '#F97316',
@@ -49,10 +49,10 @@ export const FALLBACK_FEATURED_EVENTS: BazaarEvent[] = [
   {
     id: 'evt-3',
     slug: 'pesta-kriya-senayan-jakarta',
-    title: 'Pesta Kriya & Keramik',
-    theme: 'Kriya',
+    title: 'Craft & Ceramics Fair',
+    theme: 'Craft',
     city: 'Jakarta',
-    dateLabel: '26–28 Des 2026',
+    dateLabel: 'Dec 26–28, 2026',
     boothPriceFormatted: 'Rp 1.500.000',
     remainingQuota: 11,
     cardAccentHex: '#FDBA74',
@@ -61,106 +61,106 @@ export const FALLBACK_FEATURED_EVENTS: BazaarEvent[] = [
 ];
 
 export const BAZAAR_SHOWCASE_CONTENT = {
-  headingAccent: 'Event yang',
-  headingMain: 'cocok untukmu',
-  ctaLabel: 'Mulai Jelajah',
+  headingAccent: 'Events that',
+  headingMain: 'fit you best',
+  ctaLabel: 'Start Exploring',
   ctaHref: APP_ROUTES.LOGIN,
 } as const;
 
 export const BAZAAR_ACCORDION_ITEMS: AccordionFeatureItem[] = [
   {
     id: 'explore-events',
-    title: 'Jelajahi event',
+    title: 'Explore events',
     description:
-      'Telusuri bazar di berbagai kota, lengkap dengan jadwal, tema, dan harga booth.',
+      'Browse bazaars across cities, with schedules, themes, and booth pricing.',
     variant: 'c1',
     defaultOpen: true,
   },
   {
     id: 'filter-needs',
-    title: 'Saring sesuai kebutuhan',
+    title: 'Filter by your needs',
     description:
-      'Pilih kota, tanggal, atau tema, lalu lihat hanya acara yang relevan buat dagangan kamu.',
+      'Choose a city, date, or theme to find events that fit your products.',
     variant: 'c2',
   },
   {
     id: 'track-status',
-    title: 'Pantau pendaftaran',
+    title: 'Track applications',
     description:
-      'Menunggu persetujuan, siap bayar, sampai lunas: semua status terlihat di satu layar.',
+      'Track every status in one place, from pending approval to payment completed.',
     variant: 'c3',
   },
 ];
 
 export const EO_SECTION_CONTENT = {
-  headingAccent: 'Isi booth',
-  headingMain: 'dengan UMKM terbaik',
+  headingAccent: 'Fill your booths',
+  headingMain: 'with the best MSMEs',
   description:
-    'Punya bazar atau pameran? Pasang detailnya, lihat siapa saja yang tertarik, dan pilih UMKM yang membuat acaramu makin hidup.',
-  ctaLabel: 'Pasang Event',
+    'Hosting a bazaar or exhibition? Share the details, review interested vendors, and choose MSMEs that bring your event to life.',
+  ctaLabel: 'Host an Event',
   ctaHref: APP_ROUTES.LOGIN,
 } as const;
 
 export const EO_STEPS: EoStepItem[] = [
   {
     stepNumber: 1,
-    title: 'Buat event',
+    title: 'Create an event',
     description:
-      'Isi tanggal, lokasi, harga, dan jumlah booth, lalu unggah banner acaramu.',
+      'Add dates, venue, pricing, and booth capacity, then upload your event banner.',
     awningVariant: 'teal',
     offsetTopPx: 0,
   },
   {
     stepNumber: 2,
-    title: 'Pilih UMKM',
+    title: 'Select MSMEs',
     description:
-      'Lihat profil dan produk pendaftar, lalu setujui yang paling pas dengan tema acara.',
+      'Review applicants’ profiles and products, then approve those that best fit your event.',
     awningVariant: 'orange',
     offsetTopPx: 28,
   },
   {
     stepNumber: 3,
-    title: 'Cek pembayaran',
+    title: 'Track payments',
     description:
-      'Pantau siapa saja yang sudah melunasi booth tanpa rekap manual.',
+      'See who has paid for their booths without tracking everything manually.',
     awningVariant: 'teal',
     offsetTopPx: 0,
   },
 ];
 
 export const TRUST_SECTION_CONTENT = {
-  headingPrefix: 'Serius soal',
-  headingAccent: 'kepercayaan',
+  headingPrefix: 'Serious about',
+  headingAccent: 'trust',
 } as const;
 
 export const TRUST_PILLARS: TrustPillarItem[] = [
   {
     id: 'verified-profile',
-    title: 'Profil terverifikasi',
+    title: 'Verified profiles',
     description:
-      'Admin memeriksa identitas UMKM dan EO sebelum badge terverifikasi dipasang.',
+      'Admins verify MSME and event organizer identities before granting a verified badge.',
     iconType: 'shield',
   },
   {
     id: 'clear-payment',
-    title: 'Bayar jelas, refund jelas',
+    title: 'Clear payments, clear refunds',
     description:
-      'Nominal, tenggat, dan aturan pengembalian dana tertulis sejak awal.',
+      'Payment amounts, deadlines, and refund rules are clearly stated upfront.',
     iconType: 'payment',
   },
   {
     id: 'written-mou',
-    title: 'Kesepakatan tertulis',
-    description: 'MoU melindungi UMKM sekaligus penyelenggara acara.',
+    title: 'Written agreements',
+    description: 'An MoU protects both MSMEs and event organizers.',
     iconType: 'document',
   },
 ];
 
 export const BOTTOM_CTA_CONTENT = {
-  title: 'Lapakmu siap buka hari ini',
+  title: 'Your booth is ready to open',
   description:
-    'Daftar gratis, lengkapi profil, dan biarkan event yang tepat menghampiri.',
-  ctaLabel: 'Daftar Gratis',
+    'Sign up for free, complete your profile, and let the right events find you.',
+  ctaLabel: 'Sign Up for Free',
   ctaHref: APP_ROUTES.REGISTER,
 } as const;
 

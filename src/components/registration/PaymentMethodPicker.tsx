@@ -12,7 +12,7 @@ interface Props {
 export function PaymentMethodPicker({ value, onChange }: Props) {
   return (
     <fieldset className={`${ui.card} m-0 border-0`}>
-      <legend className="float-left mb-4 text-xl font-extrabold">Metode Pembayaran</legend>
+      <legend className="float-left mb-4 text-xl font-extrabold">Payment Method</legend>
       <div className="clear-both">
         {PAYMENT_METHODS.map((m) => (
           <label
@@ -30,7 +30,7 @@ export function PaymentMethodPicker({ value, onChange }: Props) {
           </label>
         ))}
         <p className="m-0 text-sm text-gray-600">
-          Status pembayaran diperbarui otomatis setelah pembayaran terkonfirmasi.
+          Payment status updates automatically once your payment is confirmed.
         </p>
       </div>
     </fieldset>
