@@ -120,7 +120,7 @@ export function Navbar() {
                 {dropdownOpen && (
                   <div className="absolute right-0 mt-2 w-48 rounded-2xl bg-white border-2 border-[#1F2937] shadow-lg p-2 z-50">
                     <Link
-                      href={APP_ROUTES.EVENTS}
+                      href={APP_ROUTES.DASHBOARD}
                       onClick={() => setDropdownOpen(false)}
                       className="block px-3 py-2 rounded-xl text-sm font-semibold text-[#1F2937] hover:bg-[#FFEDD5] no-underline"
                     >

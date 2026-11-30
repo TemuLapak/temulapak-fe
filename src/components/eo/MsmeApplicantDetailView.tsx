@@ -4,9 +4,12 @@ import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import {
   fetchApplicantById,
+  fetchMsmeDetailForEo,
   updateApplicantStatus,
 } from '@/services/eo/registration';
 import type { Registration, RegistrationStatus } from '@/types/registration';
+import type { MsmeBusinessProfile } from '@/services/msme/profile';
+import { APP_ROUTES } from '@/constants/routes'
 
 interface MsmeApplicantDetailViewProps {
   registrationId: string;
@@ -40,9 +43,12 @@ function getStatusBadge(status: RegistrationStatus) {
 
 export function MsmeApplicantDetailView({
   registrationId,
-  backHref = '/eo/applicants',
+  backHref = APP_ROUTES.APPLICANTS,
 }: MsmeApplicantDetailViewProps) {
   const [applicant, setApplicant] = useState<Registration | null>(null);
+  const [msme, setMsme] = useState<MsmeBusinessProfile | null>(null);
+  const [isLoadingMsme, setIsLoadingMsme] = useState<boolean>(false);
+  const [msmeError, setMsmeError] = useState<string | null>(null);
   const [note, setNote] = useState<string>('');
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
@@ -57,6 +63,25 @@ export function MsmeApplicantDetailView({
       setApplicant(data);
       if (data.rejectionReason) {
         setNote(data.rejectionReason);
+      }
+      setMsme(null);
+      setMsmeError(null);
+      if (data.msmeId || data.profileId) {
+        setIsLoadingMsme(true);
+        try {
+          setMsme(
+            await fetchMsmeDetailForEo({
+              msmeId: data.msmeId,
+              profileId: data.profileId,
+            })
+          );
+        } catch (msmeErr) {
+          setMsmeError(
+            msmeErr instanceof Error ? msmeErr.message : 'Gagal memuat detail UMKM'
+          );
+        } finally {
+          setIsLoadingMsme(false);
+        }
       }
     } catch (err) {
       setError(
@@ -207,14 +232,63 @@ export function MsmeApplicantDetailView({
 
           <hr className="border-t-2 border-dashed border-[#E5E7EB] my-0" />
 
-          <div className="flex flex-col gap-1.5">
-            <span className="text-[13px] font-bold text-[#6B7280]">
-              Deskripsi produk
-            </span>
-            <p className="text-[14px] font-semibold text-[#1F2937] m-0 leading-relaxed">
-              {applicant.description || 'Tidak ada deskripsi produk.'}
-            </p>
-          </div>
+            <div className="flex flex-col gap-3">
+              <h3 className="text-[16px] font-extrabold text-[#1F2937] m-0">
+                Profil UMKM
+              </h3>
+
+              {isLoadingMsme ? (
+                <div className="h-24 rounded-2xl bg-[#FFFBF2] border-2 border-[#1F2937] animate-pulse" />
+              ) : msmeError ? (
+                <p className="text-[13px] font-bold text-[#991B1B] m-0">{msmeError}</p>
+              ) : !msme ? (
+                <p className="text-[13px] text-[#6B7280] m-0">Detail UMKM tidak tersedia.</p>
+              ) : (
+                <div className="flex flex-col gap-3 text-[14px]">
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="text-[#6B7280] font-semibold">Nama usaha</span>
+                    <span className="font-extrabold text-[#1F2937] text-right">
+                      {msme.msme_name || '-'}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="text-[#6B7280] font-semibold">Kategori</span>
+                    <span className="font-extrabold text-[#1F2937] capitalize">
+                      {msme.category || '-'}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="text-[#6B7280] font-semibold">Lokasi</span>
+                    <span className="font-extrabold text-[#1F2937] text-right">
+                      {[msme.city, msme.province].filter(Boolean).join(', ') || '-'}
+                    </span>
+                  </div>
+                  <div className="flex flex-col gap-1.5">
+                    <span className="text-[13px] font-bold text-[#6B7280]">Deskripsi usaha</span>
+                    <p className="text-[14px] font-semibold text-[#1F2937] m-0 leading-relaxed">
+                      {msme.description || 'Belum ada deskripsi usaha.'}
+                    </p>
+                  </div>
+                  <div className="flex flex-col gap-1.5">
+                    <span className="text-[13px] font-bold text-[#6B7280]">Produk</span>
+                    {msme.products.length === 0 ? (
+                      <p className="text-[13px] text-[#6B7280] m-0">Belum ada produk terdaftar.</p>
+                    ) : (
+                      <div className="flex flex-wrap gap-2">
+                        {msme.products.map((prod) => (
+                          <span
+                            key={prod.id}
+                            className="inline-flex items-center px-3 py-1 rounded-full bg-[#FFFBF2] text-[#1F2937] text-[12px] font-extrabold border-2 border-[#1F2937]"
+                          >
+                            {prod.product_name}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
 
           <hr className="border-t-2 border-dashed border-[#E5E7EB] my-0" />
 
